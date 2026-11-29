@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phuong Linh Supply Chain Operations Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&family=Be+Vietnam+Pro:wght@300;400;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: grainy midnight-blue poster. Giant condensed title, torn-paper strips as section labels, ruled columns with square bullets. Single dark theme by choice. */
+:root {
+  --bg: #0b0d14;
+  --glow: #1638a8;
+  --blue: #2f5bea;
+  --paper: #f2f2ef;
+  --ink: #ffffff;
+  --muted: #b9c0d4;
+  --rule: rgba(255,255,255,.28);
+  --note: #f2a33a;
+  --font-display: "Anton", "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-label: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; color: var(--ink); font-family: var(--font-body); font-weight: 300;
+  font-size: 1.0625rem; line-height: 1.6; overflow-x: hidden;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(60% 40% at 15% 4%, rgba(22,56,168,.85), transparent 70%),
+    radial-gradient(50% 35% at 90% 22%, rgba(22,56,168,.55), transparent 70%),
+    radial-gradient(55% 30% at 10% 55%, rgba(22,56,168,.45), transparent 70%),
+    radial-gradient(60% 30% at 85% 80%, rgba(22,56,168,.55), transparent 70%);
+}
+/* film grain */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .22; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--note); outline-offset: 3px; }
+b, strong { font-weight: 700; color: #fff; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; position: relative; }
+.label { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .12em; font-weight: 500; }
+
+/* ===== Hero ===== */
+.hero { position: relative; padding: 56px 0 40px; overflow: hidden; }
+.checker {
+  position: absolute; top: -40px; right: -60px; width: 260px; height: 200px; opacity: .35; pointer-events: none;
+  background: conic-gradient(#c9d3f5 25%, transparent 0 50%, #c9d3f5 0 75%, transparent 0) 0 0 / 26px 26px;
+  transform: rotate(-18deg) skewX(-12deg);
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent);
+          mask: radial-gradient(closest-side, #000 30%, transparent);
+}
+.rule-row { display: flex; align-items: center; gap: 18px; }
+.rule-row .line { flex: 1; height: 1px; background: var(--rule); }
+.rule-row .label { font-size: 1.05rem; white-space: nowrap; }
+.rule-row .spaced { letter-spacing: .5em; }
+.title-box { position: relative; margin: 18px 0 10px; padding-top: .06em; overflow: visible; text-align: center; }
+.big {
+  font-family: var(--font-display); font-weight: 400; line-height: .95; text-align: center; margin: 0;
+  font-size: clamp(3.4rem, 19vw, 15.5rem); letter-spacing: -.005em; color: #fff;
+  text-shadow: 0 0 60px rgba(47,91,234,.35);
+}
+.big-wrap { position: relative; }
+.curve { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.curve-tag {
+  position: static; display: inline-block; margin-top: 16px; transform: rotate(-2deg);
+  background: var(--blue); color: #fff; font-family: var(--font-display); font-size: clamp(.9rem, 2vw, 1.25rem);
+  padding: 4px 12px; letter-spacing: .04em; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+}
+.mono-mark { font-family: var(--font-display); font-size: 1.9rem; line-height: 1; }
+
+/* ===== Torn strip ===== */
+.strip { position: relative; margin: 46px 0 40px; }
+.strip .paper {
+  background: var(--paper); color: #111; height: 84px; display: flex; align-items: center; justify-content: flex-end; padding: 0 6vw;
+  clip-path: polygon(0 10%, 4% 4%, 9% 12%, 15% 2%, 22% 9%, 30% 3%, 37% 11%, 45% 5%, 52% 10%, 60% 2%, 68% 9%, 75% 4%, 83% 12%, 90% 3%, 96% 9%, 100% 5%, 100% 94%, 94% 99%, 87% 90%, 80% 98%, 72% 91%, 64% 99%, 57% 92%, 49% 98%, 41% 90%, 33% 97%, 25% 91%, 17% 99%, 10% 92%, 4% 98%, 0 91%);
+  background-image: linear-gradient(90deg, rgba(0,0,0,.05), transparent 30%, rgba(0,0,0,.04) 70%, transparent);
+}
+.strip.left .paper { justify-content: flex-start; }
+.strip h2 { margin: 0; font-family: var(--font-body); font-weight: 800; font-size: clamp(2rem, 5.5vw, 3.6rem); letter-spacing: .02em; line-height: 1; }
+.sticker {
+  position: absolute; left: 4vw; top: 50%; transform: translateY(-50%) rotate(-9deg);
+  background: var(--blue); width: 128px; padding: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.5); z-index: 2;
+}
+.sticker div { background: var(--paper); color: #111; padding: 8px 8px 6px; }
+.sticker .hand { font-family: var(--font-hand); font-size: 1.1rem; line-height: 1; color: #333; }
+.sticker .cv { font-family: var(--font-display); font-size: 1.5rem; white-space: nowrap; line-height: 1; letter-spacing: .03em; }
+.sticker .yr { font-size: .6rem; text-align: right; font-weight: 600; }
+.strip.left .sticker { left: auto; right: 4vw; transform: translateY(-50%) rotate(8deg); }
+@media (max-width: 640px) { .sticker { display: none; } .strip .paper { justify-content: center !important; } }
+
+/* ===== About ===== */
+.about { display: grid; grid-template-columns: 300px 1fr; gap: 44px; align-items: start; }
+.photo {
+  position: relative; aspect-ratio: 4 / 5; border: 2px solid var(--blue); border-left: 0;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(47,91,234,.35), transparent 65%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 12px);
+  display: grid; place-items: center; margin-left: -24px;
+}
+.photo .portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.photo .initials { font-family: var(--font-display); font-size: 6rem; line-height: 1; color: rgba(255,255,255,.9); }
+.photo .tag {
+  position: absolute; right: -26px; top: 26px; transform: rotate(-6deg);
+  background: var(--blue); color: #fff; font-family: var(--font-display); font-size: 1.3rem; padding: 4px 12px; letter-spacing: .03em;
+}
+.photo .hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: .8rem; }
+.name-row { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start; }
+.name h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3rem, 7vw, 4.8rem); line-height: .9; margin: 0; }
+.name p { margin: 8px 0 0; font-weight: 600; font-size: 1.2rem; text-transform: uppercase; letter-spacing: .02em; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); gap: 6px 30px; padding-top: 6px; }
+.facts dt { font-weight: 600; font-size: .95rem; color: #fff; }
+.facts dd { margin: 0; font-size: .9rem; color: var(--muted); }
+.facts div { display: grid; gap: 4px; }
+.bio { margin-top: 26px; max-width: 66ch; color: #dfe3ee; }
+.bio p { margin: 0 0 12px; }
+@media (max-width: 860px) {
+  .about { grid-template-columns: 1fr; }
+  .photo { max-width: 280px; }
+  .facts { grid-template-columns: repeat(2, auto); }
+}
+
+/* ===== Section heading with rule ===== */
+.h-rule { display: flex; align-items: center; gap: 16px; margin: 56px 0 24px; }
+.h-rule h4 { margin: 0; font-weight: 700; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
+.h-rule span { flex: 1; height: 1px; background: var(--rule); }
+
+/* ===== Columns ===== */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 0; }
+.col { padding: 0 26px; border-left: 1px solid var(--rule); }
+.col:first-child { border-left: 0; padding-left: 0; }
+.col .when { display: flex; gap: 10px; align-items: baseline; font-weight: 700; font-size: 1rem; }
+.col .when::before { content: ""; width: 9px; height: 9px; background: #fff; flex: none; transform: translateY(-1px); }
+.col .what { font-weight: 700; font-size: .95rem; margin: 2px 0 6px 19px; }
+.col .rank { display: inline-block; margin: 0 0 14px 19px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; background: var(--blue); padding: 2px 8px; }
+.col p { margin: 0 0 12px 19px; color: #dfe3ee; font-size: .95rem; }
+.col .nums { margin-left: 19px; display: flex; flex-wrap: wrap; gap: 6px; }
+.col .nums span { font-family: var(--font-label); font-size: .78rem; letter-spacing: .05em; border: 1px solid var(--rule); padding: 1px 7px; color: var(--muted); }
+.roi { margin: 4px 0 12px 19px; font-family: var(--font-display); font-size: 2rem; line-height: 1; display: flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.roi .from { color: #ff7a7a; }
+.roi .to { color: #7ee2a8; }
+@media (max-width: 560px) { .col { border-left: 0; padding: 0; } }
+
+/* ===== Research / Education ===== */
+.two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; }
+.two .col:first-child { padding-right: 26px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 32px; } .two .col { border-left: 0; padding: 0; } }
+.grades { margin: 6px 0 0 19px; display: grid; gap: 10px; }
+.grade { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: .92rem; }
+.grade .bar { grid-column: 1 / -1; height: 4px; background: rgba(255,255,255,.12); }
+.grade .bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--blue), #8fb0ff); }
+.grade span:nth-child(2) { font-family: var(--font-label); }
+
+/* ===== Awards ===== */
+.awards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 40px; }
+.awards li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.awards li span:last-child { font-family: var(--font-label); color: var(--muted); }
+.awards li.top span:first-child { font-weight: 700; }
+
+/* ===== Bottom: contact + skills ===== */
+.bottom { display: grid; grid-template-columns: 1fr; gap: 0; margin: 64px 0 0; padding-bottom: 72px; }
+.bottom h4 { margin: 0 0 18px; font-weight: 700; font-size: 1.25rem; text-transform: uppercase; }
+.contact ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.contact li { display: flex; align-items: center; gap: 12px; font-size: .98rem; flex-wrap: wrap; }
+.ico { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; flex: none; }
+.ico svg { width: 15px; height: 15px; }
+.copy { font: inherit; font-size: .72rem; background: transparent; border: 1px solid var(--rule); color: var(--muted); padding: 1px 8px; cursor: pointer; }
+.copy:hover { border-color: #fff; color: #fff; }
+.skills { border-left: 1px solid var(--rule); padding-left: 32px; }
+.skills-grid { display: grid; grid-template-columns: auto 1fr; gap: 24px 40px; align-items: start; }
+.tools { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px 10px; position: relative; }
+.tool-item { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.tool-name { font-size: .72rem; line-height: 1.2; color: var(--muted); }
+.tool {
+  width: 52px; height: 52px; border-radius: 10px; display: grid; place-items: center;
+  font-family: var(--font-label); font-weight: 600; font-size: 1rem; letter-spacing: .02em;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.18), 0 0 18px rgba(47,91,234,.5);
+}
+.tool.xl { background: #0f3b23; color: #5fe39b; }
+.tool.img { background: #fff; }
+.tool.img img { width: 34px; height: 34px; object-fit: contain; }
+.tool.vba { background: #1a2550; color: #8fb0ff; font-size: .85rem; }
+.tool.mos { background: #3d2408; color: #ffb35c; font-size: .85rem; }
+.tool.sc { background: #fff; color: #111; font-size: .8rem; }
+.tool.ie { background: #2a0e2c; color: #f59de8; font-size: .8rem; }
+.tool.pbi { background: #3a3206; color: #f5d33f; }
+.tool.pls { background: #0c3340; color: #63d6f0; font-size: .85rem; }
+.tool.sql { background: #23123f; color: #c3a3ff; font-size: .85rem; }
+.tool.py { background: #10294a; color: #ffd75e; }
+.tool.ai { background: #fff; color: #111; }
+.tool.cv { background: linear-gradient(135deg,#00c4cc,#7d2ae8); color: #fff; }
+.fit { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); }
+.trait { padding: 20px 22px 22px; border-bottom: 1px solid var(--rule); border-left: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; }
+.trait:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+.trait .n { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; color: var(--blue); -webkit-text-stroke: 1px #8fb0ff; }
+.trait h5 { margin: 0; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.trait p { margin: 0; color: #dfe3ee; font-size: .95rem; }
+@media (max-width: 860px) { .fit { grid-template-columns: repeat(2, 1fr); } .trait:nth-child(3n+1) { border-left: 1px solid var(--rule); padding-left: 22px; } .trait:nth-child(2n+1) { border-left: 0; padding-left: 0; } }
+@media (max-width: 520px) { .fit { grid-template-columns: 1fr; } .trait { border-left: 0 !important; padding-left: 0 !important; } }
+.files { margin: 14px 0 0 19px; display: flex; flex-wrap: wrap; gap: 8px; }
+.file-btn { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-label); font-size: .8rem; letter-spacing: .04em; padding: 5px 10px; border: 1px solid #fff; color: #fff; text-decoration: none; }
+.file-btn::before { content: "↗"; }
+a.file-btn:hover { background: #fff; color: #111; }
+.file-btn.pending { border-style: dashed; border-color: var(--rule); color: var(--muted); }
+.file-btn.pending::before { content: "+"; }
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.shot { margin: 0; display: grid; gap: 8px; }
+.shot.wide { grid-column: span 2; grid-row: span 2; }
+.shot .ph, .shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border: 2px solid var(--blue); }
+.shot.wide .ph, .shot.wide img { aspect-ratio: auto; height: calc(100% - 40px); min-height: 220px; }
+.shot.cert .ph, .shot.cert img { aspect-ratio: 1.414 / 1; border-color: var(--paper); }
+.shot .ph { display: grid; place-items: center; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; color: var(--muted); background: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 2px, transparent 2px 12px); border-style: dashed; }
+.shot figcaption { font-size: .88rem; color: var(--muted); }
+.gallery { grid-template-columns: repeat(2, 1fr); margin-bottom: 28px; }
+.photo-zoom { aspect-ratio: 16 / 10; border: 2px solid var(--blue); }
+.photo-zoom img { object-fit: cover !important; }
+.certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.cert-card { margin: 0; display: grid; gap: 8px; align-content: start; }
+.zoom { padding: 0; border: 0; background: #e9e8e3; cursor: zoom-in; display: block; aspect-ratio: 1.414 / 1; overflow: hidden; box-shadow: 0 10px 26px rgba(0,0,0,.45); transition: transform .2s; }
+.zoom:hover { transform: translateY(-3px) rotate(-.6deg); }
+@media (prefers-reduced-motion: reduce) { .zoom { transition: none; } .zoom:hover { transform: none; } }
+.zoom img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cert-card figcaption { font-size: .86rem; color: var(--muted); }
+.lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(5,7,12,.9); display: grid; place-items: center; padding: 24px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.lb-close { position: absolute; top: 14px; right: 18px; font-size: 2rem; line-height: 1; background: transparent; color: #fff; border: 0; cursor: pointer; }
+@media (max-width: 860px) { .certs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .gallery { grid-template-columns: 1fr; } .shot.wide { grid-column: auto; grid-row: auto; } }
+.tools .learn { grid-column: 1 / -1; display: flex; gap: 10px; }
+.learn-ring { position: absolute; left: -8px; bottom: 28px; width: 136px; height: 70px; border: 2px solid var(--note); border-radius: 50%; transform: rotate(-4deg); pointer-events: none; }
+.learn-note { position: absolute; left: 70px; bottom: -6px; font-family: var(--font-hand); color: var(--note); font-size: 1.25rem; white-space: nowrap; }
+.skill-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 32px; font-size: .98rem; color: #e6e9f2; }
+@media (max-width: 860px) {
+  .bottom { grid-template-columns: 1fr; gap: 40px; }
+  .skills { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 560px) { .skills-grid { grid-template-columns: 1fr; } .skill-list { grid-template-columns: 1fr; } }
+
+@media (max-width: 640px) {
+  .rule-row { gap: 10px; }
+  .rule-row .label { white-space: normal; font-size: .8rem; letter-spacing: .08em; text-align: right; }
+  .rule-row .spaced { letter-spacing: .3em; }
+  .h-rule h4 { white-space: normal; font-size: 1.05rem; }
+  .h-rule span { min-width: 24px; }
+  .checker { right: -120px; }
+  .curve-tag { position: static; display: inline-block; margin-top: 14px; font-size: .85rem; transform: rotate(-2deg); }
+  .title-box { overflow: visible; text-align: center; }
+  .photo .tag { top: auto; bottom: 18px; right: -6px; font-size: 1rem; }
+  .strip .paper { height: 64px; }
+  .photo { margin-left: 0; border-left: 2px solid var(--blue); }
+  .photo .tag { right: -8px; }
+  .contact li { word-break: break-word; }
+  .awards li { gap: 10px; }
+}
+html, body { overflow-x: clip; }
+.feature { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start; }
+.feature-text .when { display: flex; gap: 10px; align-items: baseline; font-weight: 700; }
+.feature-text .when::before { content: ""; width: 9px; height: 9px; background: #fff; flex: none; }
+.feature-text .what { font-weight: 700; font-size: 1.15rem; margin: 2px 0 6px 19px; }
+.feature-text .rank { display: inline-block; margin: 0 0 14px 19px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; background: var(--blue); padding: 2px 8px; }
+.feature-text p { margin: 0 0 12px 19px; color: #dfe3ee; font-size: .95rem; }
+.feature-text .nums { margin-left: 19px; display: flex; flex-wrap: wrap; gap: 6px; }
+.feature-text .nums span { font-family: var(--font-label); font-size: .78rem; letter-spacing: .05em; border: 1px solid var(--rule); padding: 1px 7px; color: var(--muted); }
+.projects-list { display: grid; gap: 0; }
+.projects-list .feature:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.feature.flip .feature-text { order: 2; }
+@media (max-width: 860px) { .feature.flip .feature-text { order: 0; } }
+.metric-card { border: 1px solid var(--rule); padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.metric-card b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2.2rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.metric-card div:first-child b { color: #ff7a7a; }
+.metric-card span { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; color: var(--muted); }
+.metric-card small { grid-column: 1 / -1; font-size: .82rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
+.pair { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.mini { padding: 0 28px; border-left: 1px solid var(--rule); }
+.mini:first-child { border-left: 0; padding-left: 0; }
+.mini .when { display: flex; gap: 10px; align-items: baseline; font-weight: 700; }
+.mini .when::before { content: ""; width: 9px; height: 9px; background: #fff; flex: none; }
+.mini .what { font-weight: 700; font-size: 1.05rem; margin: 2px 0 6px 19px; }
+.mini .rank { display: inline-block; margin: 0 0 12px 19px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; background: var(--blue); padding: 2px 8px; }
+.mini p { margin: 0 0 12px 19px; color: #dfe3ee; font-size: .95rem; }
+.mini .nums { margin-left: 19px; display: flex; flex-wrap: wrap; gap: 6px; }
+.mini .nums span { font-family: var(--font-label); font-size: .78rem; letter-spacing: .05em; border: 1px solid var(--rule); padding: 1px 7px; color: var(--muted); }
+@media (max-width: 760px) { .pair { grid-template-columns: 1fr; gap: 32px; } .mini { border-left: 0; padding: 0; } }
+.awards li { display: block !important; padding: 0 !important; }
+.awards { align-items: start; }
+.awards details { padding: 12px 0; }
+.awards summary { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; cursor: pointer; list-style: none; }
+.awards summary::-webkit-details-marker { display: none; }
+.aw-yr { font-family: var(--font-label); color: var(--muted); }
+.aw-more { grid-column: 1 / -1; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: #8fb0ff; }
+.aw-more::after { content: " +"; }
+.awards details[open] .aw-more::after { content: " −"; }
+.awards details[open] .aw-more { color: #fff; }
+.awards details p { margin: 8px 0 0; font-size: .9rem; color: #dfe3ee; }
+.awards li.top .aw-name { font-weight: 700; }
+.roi-card { border: 1px solid var(--rule); padding: 28px; display: grid; gap: 8px; justify-items: start; font-family: var(--font-display); font-size: 2.6rem; line-height: 1; }
+.roi-card .from { color: #ff7a7a; } .roi-card .to { color: #7ee2a8; }
+.roi-card { grid-template-columns: auto auto auto; align-items: center; column-gap: 14px; }
+.roi-card small { grid-column: 1 / -1; font-family: var(--font-body); font-size: .85rem; color: var(--muted); }
+.mini-chart { margin: 0; border: 1px solid var(--rule); padding: 22px; display: grid; gap: 14px; }
+.mini-chart figcaption { font-weight: 700; display: grid; gap: 2px; }
+.mini-chart figcaption span { font-weight: 300; font-size: .8rem; color: var(--muted); }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 82px 1fr 52px; gap: 10px; align-items: center; font-size: .88rem; }
+.b-track { height: 12px; background: rgba(255,255,255,.08); }
+.b-track i { display: block; height: 100%; background: #8fb0ff; }
+.b-track i.hi { background: #ff7a7a; }
+.b-val { font-family: var(--font-label); text-align: right; font-variant-numeric: tabular-nums; }
+.b-avg { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
+.research-photo { margin: 0 0 36px; display: grid; gap: 10px; }
+.research-photo .photo-zoom { aspect-ratio: 21 / 9; }
+.research-photo .photo-zoom img { object-position: center 62%; }
+.research-photo figcaption { font-size: .9rem; color: var(--muted); max-width: 80ch; }
+@media (max-width: 640px) { .research-photo .photo-zoom { aspect-ratio: 4 / 3; } }
+.ts { margin-top: 44px; display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 48px; padding: 28px; border: 1px solid var(--rule); background: rgba(255,255,255,.03); }
+.ts-badge { display: inline-block; margin: 0 0 18px; background: var(--blue); color: #fff; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; letter-spacing: .03em; padding: 4px 16px; line-height: 1.1; }
+.ts-group { margin-bottom: 18px; }
+.ts-group h5 { margin: 0 0 10px; font-size: .95rem; font-weight: 700; color: #8fb0ff; text-transform: uppercase; letter-spacing: .04em; }
+.ts-tools { display: flex; flex-wrap: wrap; gap: 14px 18px; }
+.ts-tools .tool-item { width: 76px; }
+.ts-sub { margin-top: 14px; display: grid; gap: 8px; }
+.ts-sub-label { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.tool.gpt { background: #10a37f; color: #fff; font-size: .85rem; }
+.tool.cop { background: linear-gradient(135deg,#2b7de9,#9b5de5); color: #fff; }
+.pill-sm { font-size: .78rem !important; padding: 3px 10px !important; }
+.ts-row { display: flex; flex-wrap: wrap; gap: 0 40px; }
+.motto { position: relative; isolation: isolate; margin: 34px 0 6px; max-width: 560px; padding: 30px 28px 22px 64px; color: #111; transform: rotate(-1.2deg); filter: drop-shadow(0 14px 22px rgba(0,0,0,.45)); }
+.motto::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); clip-path: polygon(0 3%, 6% 0, 14% 2%, 24% 0, 36% 2%, 48% 0, 60% 2%, 72% 0, 84% 2%, 94% 0, 100% 3%, 100% 97%, 93% 100%, 82% 98%, 70% 100%, 58% 98%, 46% 100%, 34% 98%, 22% 100%, 10% 98%, 0 100%); }
+.motto-tape { position: absolute; top: -11px; left: 50%; width: 104px; height: 24px; background: rgba(47,91,234,.8); transform: translateX(-50%) rotate(-3deg); box-shadow: 0 2px 4px rgba(0,0,0,.25); }
+.motto-label { position: absolute; top: 6px; left: 64px; font-family: var(--font-hand); font-size: 1.25rem; color: var(--note); transform: rotate(-3deg); }
+.motto blockquote { margin: 14px 0 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.35rem, 2.6vw, 1.85rem); line-height: 1.08; letter-spacing: .01em; color: #0b0d14; }
+.motto blockquote em { font-style: normal; color: var(--blue); }
+.motto-mark { position: absolute; left: 14px; top: 10px; font-family: var(--font-display); font-size: 5.5rem; line-height: 1; color: var(--blue); }
+.motto figcaption { margin-top: 10px; font-size: .85rem; color: #555; text-align: right; }
+.motto figcaption::before { content: "— "; }
+@media (max-width: 560px) { .motto { padding: 30px 18px 18px 52px; } .motto-label { left: 52px; } .motto-mark { left: 8px; font-size: 4.4rem; } }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font-size: .85rem; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--rule); color: #e6e9f2; }
+@media (max-width: 760px) { .ts { grid-template-columns: 1fr; padding: 20px; } }
+.slides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.slides .slide:first-child { grid-column: 1 / -1; }
+.zoom.slide { aspect-ratio: 16 / 9; }
+.slide-note { grid-column: 1 / -1; font-size: .8rem; color: var(--muted); }
+@media (max-width: 860px) { .feature { grid-template-columns: 1fr; } }
+.trait-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; }
+.trait-links a { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .06em; font-size: .78rem; color: #8fb0ff; text-decoration: none; border-bottom: 1px solid rgba(143,176,255,.4); }
+.trait-links a:hover { color: #fff; border-color: #fff; }
+[id] { scroll-margin-top: 24px; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.cta-btn { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .9rem; padding: 10px 18px; border: 1px solid #fff; color: #fff; text-decoration: none; }
+.cta-btn.primary { background: var(--blue); border-color: var(--blue); }
+.cta-btn:hover { background: #fff; color: #111; }
+footer { border-top: 1px solid var(--rule); padding: 20px 0 32px; color: var(--muted); font-size: .85rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+
+.motto { transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+.motto:hover { transform: rotate(0deg) translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .motto { transition: none; } .motto:hover { transform: rotate(-1.2deg); } }
+
+/* motto: stacked 3D paper, extruded type, inner frame */
+.motto-back { position: absolute; inset: 0; z-index: -2; background: var(--blue); transform: translate(14px, 14px) rotate(2.4deg); clip-path: polygon(0 2%, 8% 0, 22% 2%, 38% 0, 54% 2%, 70% 0, 86% 2%, 100% 0, 100% 98%, 88% 100%, 72% 98%, 56% 100%, 40% 98%, 24% 100%, 8% 98%, 0 100%); }
+.motto-back::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 2px, transparent 2px 9px); }
+.motto-frame { position: absolute; inset: 12px; border: 1.5px dashed rgba(47,91,234,.45); pointer-events: none; }
+.motto blockquote em { text-shadow: none; }
+.motto-mark { text-shadow: 1px 1px 0 #1d3fae, 2px 2px 0 #1d3fae, 3px 3px 0 #16318a, 4px 4px 0 #0f2366, 5px 5px 8px rgba(0,0,0,.3); }
+.motto blockquote { text-shadow: 1px 1px 0 rgba(0,0,0,.08); }
+
+/* ===== Raised / 3D static styling ===== */
+.big { text-shadow: 2px 2px 0 #2f5bea, 4px 4px 0 #2449c4, 6px 6px 0 #1b389b, 8px 8px 0 #132a75, 10px 10px 24px rgba(0,0,0,.45); }
+.name h3 { color: #fff; text-shadow: 2px 2px 0 #2f5bea, 4px 4px 0 #1b389b, 6px 6px 14px rgba(0,0,0,.4); }
+.curve-tag { box-shadow: 4px 4px 0 #0f2366, 0 10px 20px rgba(0,0,0,.35); }
+.photo { box-shadow: 14px 14px 0 rgba(47,91,234,.85), 14px 14px 0 1px rgba(255,255,255,.3); }
+.photo .tag { box-shadow: 3px 3px 0 #0f2366; }
+.strip { isolation: isolate; overflow-x: clip; }
+.strip::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 84px; background: var(--blue); clip-path: polygon(0 10%, 4% 4%, 9% 12%, 15% 2%, 22% 9%, 30% 3%, 37% 11%, 45% 5%, 52% 10%, 60% 2%, 68% 9%, 75% 4%, 83% 12%, 90% 3%, 96% 9%, 100% 5%, 100% 94%, 94% 99%, 87% 90%, 80% 98%, 72% 91%, 64% 99%, 57% 92%, 49% 98%, 41% 90%, 33% 97%, 25% 91%, 17% 99%, 10% 92%, 4% 98%, 0 91%); transform: translate(10px, 10px); z-index: -1; }
+.strip.left::before { transform: translate(-10px, 10px); }
+@media (max-width: 640px) { .strip::before { height: 64px; } }
+.sticker { box-shadow: 6px 6px 0 #0f2366, 0 14px 28px rgba(0,0,0,.5); }
+.rank { box-shadow: 3px 3px 0 #0f2366; }
+.cta-btn { box-shadow: 0 5px 0 #0f2366; transition: transform .12s, box-shadow .12s, background .2s, color .2s; }
+.cta-btn:not(.primary) { box-shadow: 0 5px 0 rgba(255,255,255,.25); }
+.cta-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #0f2366; }
+.file-btn { box-shadow: 3px 3px 0 rgba(47,91,234,.7); }
+.fit { border-top: 0; gap: 18px; }
+.trait { border: 1px solid var(--rule) !important; padding: 20px 22px 22px !important; background: rgba(255,255,255,.03); box-shadow: 8px 8px 0 rgba(47,91,234,.55); }
+.trait .n { font-size: 2.2rem; color: #fff; -webkit-text-stroke: 0; text-shadow: 2px 2px 0 #2f5bea, 4px 4px 0 #1b389b; }
+.ts { box-shadow: 12px 12px 0 rgba(47,91,234,.55); }
+.ts-badge { box-shadow: 4px 4px 0 #0f2366; transform: rotate(-2deg); }
+.tool { box-shadow: 0 4px 0 rgba(15,35,102,.9), 0 0 0 2px rgba(255,255,255,.18); }
+.pill { box-shadow: 0 3px 0 rgba(15,35,102,.9); }
+.zoom.slide, .photo-zoom, .cert-card .zoom { box-shadow: 8px 8px 0 rgba(47,91,234,.7), 0 14px 26px rgba(0,0,0,.35); }
+.mini-chart, .mini { }
+.mini-chart { box-shadow: 8px 8px 0 rgba(47,91,234,.55); background: rgba(255,255,255,.03); }
+.pair { gap: 24px; border-top: 0; }
+.mini { border: 1px solid var(--rule) !important; padding: 22px 24px !important; background: rgba(255,255,255,.03); box-shadow: 8px 8px 0 rgba(47,91,234,.55); }
+.h-rule h4 { display: inline-block; padding: 4px 12px; background: var(--paper); color: #0b0d14; box-shadow: 4px 4px 0 var(--blue); transform: rotate(-1deg); }
+.contact .ico { box-shadow: 2px 2px 0 var(--blue); }
+@media (max-width: 860px) { .fit { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .fit { grid-template-columns: 1fr; } .photo { box-shadow: 8px 8px 0 rgba(47,91,234,.85); } }
+
+/* white frames on photos */
+.photo { border: 3px solid #fff !important; box-shadow: none !important; }
+.research-photo .photo-zoom, .gallery .photo-zoom { border: 3px solid #fff; box-shadow: 0 14px 26px rgba(0,0,0,.35) !important; overflow: visible !important; position: relative; }
+.photo::before { content: ""; position: absolute; inset: 0; transform: translate(8px, 8px); z-index: -1; pointer-events: none; background: rgba(255,255,255,.92); }
+.research-photo .photo-zoom::before, .gallery .photo-zoom::before { content: ""; position: absolute; inset: 0; transform: translate(8px, 8px); z-index: -1; pointer-events: none; background: rgba(255,255,255,.92); }
+.photo { z-index: 0; }
+.research-photo .photo-zoom, .gallery .photo-zoom { z-index: 0; }
+
+
+.photo .tag { top: auto !important; bottom: 22px !important; right: -14px; }
+.feature .slides .zoom.slide { box-shadow: none !important; padding: 4px; background-color: #9fb8ef; background-image: radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px), radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px); background-size: 11px 11px, 11px 11px; background-position: 0 0, 5.5px 5.5px; border: 0; }
+.feature .slides .zoom.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* thin polka-dot frames on photos */
+.photo { border: 0 !important; background-color: #9fb8ef; background-image: radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px), radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px); background-size: 11px 11px, 11px 11px; background-position: 0 0, 5.5px 5.5px; }
+.photo .portrait { inset: 5px !important; width: calc(100% - 10px) !important; height: calc(100% - 10px) !important; }
+.research-photo .photo-zoom, .gallery .photo-zoom { border: 0 !important; padding: 5px; background-color: #9fb8ef; background-image: radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px), radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px); background-size: 11px 11px, 11px 11px; background-position: 0 0, 5.5px 5.5px; }
+.research-photo .photo-zoom img, .gallery .photo-zoom img { width: 100%; height: 100%; display: block; }
+
+/* final photo style: white frame, raised print */
+.photo, .research-photo .photo-zoom, .gallery .photo-zoom { background: #fff !important; background-image: none !important; padding: 0 !important; border: 6px solid #fff !important;
+  box-shadow: 0 1px 0 #e6e8ee, 0 2px 0 #d5d9e2, 0 3px 0 #c3c8d4, 0 4px 0 #b0b6c4, 0 5px 0 #9ca3b4, 0 14px 22px rgba(0,0,0,.45), 0 28px 50px rgba(0,0,0,.35) !important; }
+.photo::before, .research-photo .photo-zoom::before, .gallery .photo-zoom::before { display: none !important; }
+.photo .portrait { inset: 0 !important; width: 100% !important; height: 100% !important; border-radius: 12px; }
+.photo { border-radius: 18px; margin-left: 0 !important; overflow: hidden; }
+.photo .tag { right: 12px !important; }
+.gallery .photo-zoom img, .research-photo .photo-zoom img { border: 0 !important; }
+
+.photo { border: 0 !important; background-color: #9fb8ef !important; background-image: radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px), radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px) !important; background-size: 11px 11px, 11px 11px !important; background-position: 0 0, 5.5px 5.5px !important; background-repeat: repeat !important; }
+.photo .portrait { inset: 7px !important; width: calc(100% - 14px) !important; height: calc(100% - 14px) !important; border-radius: 12px; }
+
+.about-left { display: grid; gap: 34px; align-content: start; }
+.edu-card { border: 1px solid var(--rule); padding: 18px 18px 16px; background: rgba(255,255,255,.03); }
+.edu-card .when { display: flex; gap: 10px; align-items: baseline; font-weight: 700; font-size: .9rem; }
+.edu-card .when::before { content: ""; width: 8px; height: 8px; background: #fff; flex: none; }
+.edu-card .what { font-weight: 700; font-size: 1rem; margin: 4px 0 6px; }
+.edu-card .rank { display: inline-block; margin: 0 0 10px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; background: var(--blue); padding: 2px 8px; box-shadow: 3px 3px 0 #0f2366; }
+.edu-card p { margin: 0 0 10px; font-size: .88rem; color: #dfe3ee; }
+.edu-card .grades { margin: 6px 0 0; }
+.edu-card .grade { font-size: .82rem; }
+
+.info-card { margin: 0; display: grid; border: 1px solid rgba(255,255,255,.22); background: linear-gradient(160deg, rgba(47,91,234,.16), rgba(255,255,255,.02) 60%); box-shadow: 8px 8px 0 -1.5px #0c1122, 8px 8px 0 0 rgba(255,255,255,.75); }
+.info-card div { display: grid; grid-template-columns: 82px 1fr; gap: 10px; padding: 9px 14px; border-bottom: 1px dashed var(--rule); }
+.info-card div:last-child { border-bottom: 0; }
+.info-card dt { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: #8fb0ff; padding-top: 2px; }
+.info-card dd { margin: 0; font-size: .88rem; color: #fff; font-weight: 500; line-height: 1.4; }
+.info-card dd span { display: block; margin-top: 2px; font-size: .78rem; color: var(--muted); font-weight: 300; }
+.gpa-hl { background: var(--blue); color: #fff; font-weight: 700; padding: 1px 8px; box-shadow: 2px 2px 0 #0f2366; }
+
+.cert-card .zoom { box-shadow: none !important; padding: 4px; background-color: #9fb8ef !important; background-image: radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px), radial-gradient(circle, rgba(255,255,255,.92) 1.8px, transparent 2.3px) !important; background-size: 11px 11px, 11px 11px !important; background-position: 0 0, 5.5px 5.5px !important; }
+.cert-card .zoom img { background: #f2f2ef; }
+.cert-card .zoom:hover { transform: none; }
+.projects-list > .pair:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.model-grid { display: grid; grid-template-columns: 1fr 1.2fr 1fr; grid-template-areas: "p s t" "p r t"; gap: 10px 0; align-items: stretch; }
+.tbl { display: grid; place-content: center; text-align: center; padding: 12px 8px; font-weight: 700; font-size: .95rem; }
+.tbl small { display: block; font-weight: 300; font-size: .72rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.tbl.fact { background: var(--blue); margin: 0 14px; position: relative; }
+.tbl.fact small { color: #dbe4ff; }
+.tbl.fact::before, .tbl.fact::after { content: ""; position: absolute; top: 50%; width: 14px; border-top: 2px dashed #8fb0ff; }
+.tbl.fact::before { left: -14px; } .tbl.fact::after { right: -14px; }
+.tbl.dim { border: 1px solid #8fb0ff; background: rgba(143,176,255,.08); }
+.model-kpis { display: flex; flex-wrap: wrap; gap: 6px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.model-kpis span { font-family: var(--font-label); font-size: .8rem; letter-spacing: .04em; background: rgba(255,255,255,.08); padding: 3px 9px; }
+.pair.solo { grid-template-columns: 1fr; }
+.pair.solo .mini p { max-width: 860px; }
+.feature .slides .zoom.slide.natural { aspect-ratio: auto; }
+.feature .slides .zoom.slide.natural img { height: auto; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="checker" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rule-row">
+      <span class="label spaced">LINH</span>
+      <span class="line"></span>
+      <span class="label">Inventory · Warehouse · Logistics Analytics</span>
+    </div>
+
+    <div class="title-box">
+      <div class="big-wrap"><h1 class="big">PORTFOLIO</h1>
+      <!-- demand curve drawn across the letters -->
+      <svg class="curve" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8fb0ff" stop-opacity="0"/><stop offset=".25" stop-color="#8fb0ff"/><stop offset="1" stop-color="#2f5bea"/></linearGradient>
+        </defs>
+        <polyline points="20,250 120,225 210,238 300,190 390,205 480,150 570,168 660,110 750,128 840,70 960,40"
+          fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="filter: drop-shadow(0 0 6px rgba(47,91,234,.9))"/>
+        <g fill="#0b0d14" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke">
+          <circle cx="300" cy="190" r="7"/><circle cx="480" cy="150" r="7"/><circle cx="660" cy="110" r="7"/><circle cx="840" cy="70" r="7"/>
+        </g>
+      </svg></div>
+      <span class="curve-tag">2nd of 140+ teams · The Fresh Connection</span>
+    </div>
+
+    <div class="rule-row">
+      <span class="line"></span>
+      <span class="label">2024 – 2026</span>
+    </div>
+    <div class="hero-cta">
+      <a class="cta-btn primary" href="https://drive.google.com/drive/folders/16XRa47tMTsc7PA9sbeIges1Oxzaj8Bje?usp=sharing" target="_blank" rel="noopener">↗ Project files · Google Drive</a>
+      <a class="cta-btn" href="#projects">See projects</a>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<div class="strip" id="about">
+  <div class="sticker" aria-hidden="true"><div><span class="hand">Linh's</span><div class="cv">RESUME</div><div class="yr">2026</div></div></div>
+  <div class="paper"><h2>about me</h2></div>
+</div>
+
+<section class="wrap">
+  <div class="about">
+    <div class="about-left">
+      <div class="photo">
+      <img class="portrait" src="img/portrait.jpg" alt="Portrait of Đinh Thị Phương Linh">
+      <span class="tag">DATA → DECISIONS</span>
+    </div>
+      <dl class="info-card">
+        <div><dt>Education</dt><dd>UEH University<span>Bachelor of International Business · 2024 – 2028</span></dd></div>
+        <div><dt>GPA</dt><dd><mark class="gpa-hl">3.74 / 4.0</mark></dd></div>
+        <div><dt>Based in</dt><dd>Ho Chi Minh City</dd></div>
+        <div><dt>Language</dt><dd>Vietnamese · English (IELTS 6.5)</dd></div>
+        <div><dt>Focus</dt><dd>Inventory · Warehouse · KPI Reporting</dd></div>
+      </dl>
+    
+    </div>
+    <div>
+      <div class="name-row">
+        <div class="name">
+          <h3>ĐINH THỊ<br>PHƯƠNG LINH</h3>
+          <p>Aspiring Supply Chain Professional</p>
+        </div>
+      </div>
+      <div class="bio">
+        <p>Hi, I'm Linh, a third-year <b>International Business</b> student at the <b>University of Economics Ho Chi Minh City</b>, pursuing a career in <b>Supply Chain Management</b>. I'm interested in data analytics, logistics operations and continuous improvement.</p>
+        <p>Through supply chain competitions and personal data projects, I've practised <b>inventory management, warehouse capacity analysis and logistics data analytics</b>. I'm keen to use Excel, Power BI and analysis to support <b>warehouse operations, inventory monitoring and KPI reporting</b>, and to grow towards inventory accuracy and warehouse efficiency.</p>
+        <figure class="motto">
+        <span class="motto-back" aria-hidden="true"></span><span class="motto-frame" aria-hidden="true"></span><span class="motto-tape" aria-hidden="true"></span>
+        <span class="motto-label">my motto</span>
+        <blockquote><span class="motto-mark" aria-hidden="true">“</span>Just because it hasn't been done before doesn't mean it's <em>impossible.</em></blockquote>
+        <figcaption>Kamala Harris</figcaption>
+      </figure>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="ts">
+    <div class="ts-col">
+      <h4 class="ts-badge">Tools</h4>
+      <div class="ts-group"><h5>Data &amp; Analytics</h5><div class="ts-tools"><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-excel.png" alt=""></span><span class="tool-name">Advanced Excel</span></div><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-powerbi.png" alt=""></span><span class="tool-name">Power BI</span></div><div class="tool-item"><span class="tool sql" aria-hidden="true">SQL</span><span class="tool-name">SQL (basic)</span></div></div>
+        <div class="ts-sub"><span class="ts-sub-label">Excel features</span><div class="pills"><span class="pill pill-sm">XLOOKUP / INDEX-MATCH</span><span class="pill pill-sm">SUMIFS / COUNTIFS</span><span class="pill pill-sm">PivotTables</span><span class="pill pill-sm">Power Query</span><span class="pill pill-sm">Solver</span><span class="pill pill-sm">VBA</span></div></div>
+        <div class="ts-sub"><span class="ts-sub-label">Power BI features</span><div class="pills"><span class="pill pill-sm">Power Query</span><span class="pill pill-sm">DAX</span><span class="pill pill-sm">Data modeling</span><span class="pill pill-sm">Dashboards</span></div></div></div>
+      <div class="ts-row">
+        <div class="ts-group"><h5>Reporting &amp; Visualization</h5><div class="ts-tools"><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-ppt.png" alt=""></span><span class="tool-name">PowerPoint</span></div><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-word.png" alt=""></span><span class="tool-name">Word</span></div><div class="tool-item"><span class="tool cv" aria-hidden="true">Ca</span><span class="tool-name">Canva</span></div></div></div>
+        <div class="ts-group"><h5>AI</h5><div class="ts-tools"><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-claude.png" alt=""></span><span class="tool-name">Claude</span></div><div class="tool-item"><span class="tool gpt" aria-hidden="true">GPT</span><span class="tool-name">ChatGPT</span></div><div class="tool-item"><span class="tool cop" aria-hidden="true">Co</span><span class="tool-name">Copilot</span></div></div></div>
+      </div>
+    </div>
+    <div class="ts-col">
+      <h4 class="ts-badge">Skills</h4>
+      <div class="ts-group"><h5>Hard Skills</h5><div class="pills"><span class="pill">Inventory planning (Safety Stock, EOQ, ROP)</span><span class="pill">Warehouse capacity &amp; shelf-life analysis</span><span class="pill">SLA &amp; delivery performance monitoring</span><span class="pill">KPI reporting &amp; dashboards</span><span class="pill">Demand forecasting (MAPE, WAPE, Bias)</span><span class="pill">Root cause analysis</span></div></div>
+      <div class="ts-group"><h5>Soft Skills</h5><div class="pills"><span class="pill">Ownership</span><span class="pill">Critical thinking</span><span class="pill">Problem-solving</span><span class="pill">Communication</span><span class="pill">Cross-functional collaboration</span><span class="pill">Attention to detail</span></div></div>
+    </div>
+  </div>
+
+  <div class="h-rule"><h4>What I've practised</h4><span></span></div>
+  <div class="fit">
+    <div class="trait"><span class="n">01</span><h5>Warehouse &amp; inventory analysis</h5><p>Assessed <b>warehouse capacity, inventory levels and shelf-life limits</b>, and built Excel models for storage needs and replenishment.</p><div class="trait-links"><a href="#fresh-connection">Fresh Connection →</a></div></div>
+    <div class="trait"><span class="n">02</span><h5>Inventory planning</h5><p>Used <b>Safety Stock, EOQ and ROP</b> in a case study to set replenishment and flag stockout risks.</p><div class="trait-links"><a href="#interchain">InterChain →</a></div></div>
+    <div class="trait"><span class="n">03</span><h5>KPI reporting &amp; dashboards</h5><p>Built a <b>Power BI dashboard</b> with Power Query, a star-schema model and DAX to track sales, margin and returns.</p><div class="trait-links"><a href="#retail-dashboard">Power BI dashboard →</a></div></div>
+    <div class="trait"><span class="n">04</span><h5>Delivery performance &amp; SLA</h5><p>Compared <b>5 logistics providers</b> on on-time delivery, lead time and shipment processing.</p><div class="trait-links"><a href="#three-pl">3PL →</a></div></div>
+    <div class="trait"><span class="n">05</span><h5>Root cause &amp; improvement</h5><p>Diagnosed <b>volume, margin and SKU-level issues</b> and linked them to operational improvements.</p><div class="trait-links"><a href="#vscc">VSCC →</a><a href="#awards">Mentoring Series →</a></div></div>
+    <div class="trait"><span class="n">06</span><h5>Cross-functional coordination</h5><p>Worked with Sales and Purchasing on <b>capacity, cost and lead-time trade-offs</b> in a supply chain simulation.</p><div class="trait-links"><a href="#fresh-connection">Fresh Connection →</a></div></div>
+  </div>
+
+  <div class="h-rule"><h4>Projects &amp; Competitions</h4><span></span></div>
+  <div class="projects-list" id="projects">
+  <div class="feature flip" id="fresh-connection">
+    <div class="feature-text">
+      <div class="when">2026 · Simulation</div>
+      <div class="what">The Fresh Connection · VSCC 2027</div>
+      <span class="rank">2nd of 140+ teams · VP Supply Chain &amp; VP Operations</span>
+      <p>Analysed <b>raw material and finished goods warehouse capacity, inventory levels and shelf-life limits</b> for a simulated juice manufacturer, and built <b>Excel models</b> for storage needs, replenishment and warehouse costs.</p>
+      <p>Built a <b>scenario model of 30+ operating decisions</b> on production, inventory and supplier lead times, and worked with Sales and Purchasing on capacity and cost trade-offs.</p>
+      <div class="nums"><span>Team ROI −7.7% → +7.98%</span><span>Warehouse capacity</span><span>Shelf life</span></div>
+    </div>
+    <div class="slides"><button type="button" class="zoom slide natural" data-src="img/tfc-results.jpg" aria-label="Enlarge: The Fresh Connection results dashboard"><img src="img/tfc-results.jpg" alt="The Fresh Connection results: ROI, gross margin, obsolete products and service level by round" loading="lazy"></button><span class="slide-note">Tap to enlarge · Team results in the simulation</span></div>
+  </div>
+  <div class="feature" id="retail-dashboard">
+    <div class="feature-text">
+      <div class="when">2026 · Personal project</div>
+      <div class="what">Retail Sales &amp; Returns Dashboard</div>
+      <span class="rank">Power BI · DAX · Data modeling</span>
+      <p>Built an interactive <b>Power BI dashboard</b> on retail data covering <b>833K units sold across 24 stores</b>, tracking sales, gross margin, return rates and monthly KPI trends.</p>
+      <p>Cleaned and combined <b>sales, returns, product and store data in Power Query</b>, built a <b>star-schema model</b> and wrote <b>DAX measures</b> for KPI tracking.</p>
+      <div class="nums"><span>833K units</span><span>24 stores</span><span>Star schema</span><span>DAX</span></div>
+    </div>
+    <div class="slides"><button type="button" class="zoom slide wide" data-src="img/pbi-dashboard.jpg" aria-label="Enlarge: Retail Sale &amp; Return Overview dashboard"><img src="img/pbi-dashboard.jpg" alt="Power BI dashboard: Retail Sale &amp; Return Overview with KPI cards, monthly revenue, revenue by country, stores by type and monthly KPI table" loading="lazy"></button><span class="slide-note">Tap to enlarge · Power BI report page</span></div>
+  </div>
+  <div class="feature flip" id="three-pl">
+    <div class="feature-text">
+      <div class="when">2026 · Personal project</div>
+      <div class="what">3PL Performance Analysis</div>
+      <span class="rank">Excel · SLA analysis</span>
+      <p>Compared <b>95,999 shipment records across 5 logistics providers</b> on pickup and delivery on-time rates, lead time and shipping fee, using <b>XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS and PivotTables</b>.</p><p>Proposed <b>carrier reallocation strategies</b> to reduce late deliveries while balancing delivery performance, shipping costs and carrier capacity.</p>
+      <div class="nums"><span>95,999 shipments</span><span>5 carriers</span><span>SLA</span><span>PivotTables</span></div>
+      <div class="files"><a class="file-btn" href="https://docs.google.com/spreadsheets/d/1Aggq7PLt1qrFai8iWzY0j2eAfREtc1RR/edit?usp=sharing&amp;ouid=117034287173375439422&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">3PL workbook · Google Sheets</a></div>
+    </div>
+    <figure class="mini-chart" aria-label="Late delivery rate by carrier">
+      <figcaption>Late delivery rate by carrier <span>From my workbook · 95,999 shipments</span></figcaption>
+      <div class="bars"><div class="bar-row"><span class="b-lab">Carrier A</span><span class="b-track"><i style="width:48.8%"></i></span><span class="b-val">12.2%</span></div><div class="bar-row"><span class="b-lab">Carrier B</span><span class="b-track"><i style="width:39.2%"></i></span><span class="b-val">9.8%</span></div><div class="bar-row"><span class="b-lab">Carrier C</span><span class="b-track"><i style="width:80.4%" class=hi></i></span><span class="b-val">20.1%</span></div><div class="bar-row"><span class="b-lab">Carrier D</span><span class="b-track"><i style="width:94.4%" class=hi></i></span><span class="b-val">23.6%</span></div><div class="bar-row"><span class="b-lab">Carrier E</span><span class="b-track"><i style="width:87.6%" class=hi></i></span><span class="b-val">21.9%</span></div></div>
+      <div class="b-avg">All carriers: <b>15.2%</b> late</div>
+    </figure>
+  </div>
+  <div class="feature" id="vscc">
+    <div class="feature-text">
+      <div class="when">2026 · Team case</div>
+      <div class="what">Vietnam Supply Chain Challenge 2026</div>
+      <span class="rank">Top 5 Finalist</span>
+      <p>I owned the <b>internal performance analysis</b> of <b>6,539 sales records and 200 SKUs</b> in Excel for a furniture manufacturer, finding volume contraction, margin erosion and rising unit costs.</p><p>I supported the team's recommendations with <b>root-cause analysis and SKU profitability segmentation</b>.</p>
+      <div class="nums"><span>6,539 records</span><span>200 SKUs</span><span>Excel</span></div>
+      <div class="files"><a class="file-btn" href="https://drive.google.com/drive/folders/1yy-xeNeMXzeoHYKGcRSOfTrs5njjS30_?usp=drive_link" target="_blank" rel="noopener">VSCC slides · Google Drive</a></div>
+    </div>
+    <div class="slides"><button type="button" class="zoom slide" data-src="img/vscc-4.jpg" aria-label="Enlarge slide: Company analysis: volume, margin and unit cost"><img src="img/vscc-4.jpg" alt="Slide: Company analysis: volume, margin and unit cost" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/vscc-5.jpg" aria-label="Enlarge slide: SKU structure analysis"><img src="img/vscc-5.jpg" alt="Slide: SKU structure analysis" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/vscc-11.jpg" aria-label="Enlarge slide: Lifecycle segmentation and demand sensing"><img src="img/vscc-11.jpg" alt="Slide: Lifecycle segmentation and demand sensing" loading="lazy"></button><span class="slide-note">Tap a slide to enlarge</span></div>
+  </div>
+  <div class="feature flip" id="ezee">
+    <div class="feature-text">
+      <div class="when">2026 · Team leader</div>
+      <div class="what">eZee · Race for Knowledge 2026</div>
+      <span class="rank">Champion · Digital Retail Division</span>
+      <p>Led a <b>3-member team through 4 competition rounds</b> to build eZee, a Gen Z social commerce platform where creators, workshop organisers and brands sell <b>workshops, courses and niche products</b> in one trusted app.</p>
+      <p>As Business Development Lead, I worked on <b>market and competitor analysis, user needs and the business model canvas</b>, then a <b>36-month financial plan</b> with worst, base and best scenarios to test break-even and payback.</p>
+      <div class="nums"><span>Market research</span><span>Business model canvas</span><span>36-month P&amp;L</span><span>Scenario analysis</span></div>
+      <div class="files"><a class="file-btn" href="https://drive.google.com/drive/folders/16XRa47tMTsc7PA9sbeIges1Oxzaj8Bje?usp=sharing" target="_blank" rel="noopener">Project files · Google Drive</a></div>
+    </div>
+    <div class="slides"><button type="button" class="zoom slide" data-src="img/ezee-8.jpg" aria-label="Enlarge slide: eZee solution overview"><img src="img/ezee-8.jpg" alt="Slide: eZee solution overview" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/ezee-10.jpg" aria-label="Enlarge slide: business model canvas"><img src="img/ezee-10.jpg" alt="Slide: eZee business model canvas" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/ezee-15.jpg" aria-label="Enlarge slide: financial feasibility"><img src="img/ezee-15.jpg" alt="Slide: eZee financial feasibility and payback" loading="lazy"></button><span class="slide-note">Tap a slide to enlarge</span></div>
+  </div>
+  <div class="feature" id="tea-plus">
+    <div class="feature-text">
+      <div class="when">2026 · Supply chain strategy</div>
+      <div class="what">Hành Trình Kinh Doanh 2026 – TEA+ Case Challenge</div>
+      <span class="rank">F&amp;B · Ready-to-drink tea</span>
+      <p>Our team built a growth plan for <b>TEA+</b> in Vietnam's ready-to-drink tea market. <b>I was responsible for the supply chain strategy.</b></p>
+      <p>I proposed a <b>rolling 13-week forecast by SKU, region and channel</b>, regional inventory targets based on rate of sale and lead time, and <b>FEFO stock tracking by batch and expiry date</b>, aiming to lift OTIF from 93.9% towards 95%.</p>
+      <div class="nums"><span>Rolling forecast</span><span>FEFO</span><span>OTIF</span><span>Regional inventory</span></div>
+      <div class="files"><a class="file-btn" href="https://drive.google.com/drive/folders/16XRa47tMTsc7PA9sbeIges1Oxzaj8Bje?usp=sharing" target="_blank" rel="noopener">Project files · Google Drive</a></div>
+    </div>
+    <div class="slides">
+      <button type="button" class="zoom slide" data-src="img/teaplus-15.jpg" aria-label="Enlarge slide: Supply chain overall strategy"><img src="img/teaplus-15.jpg" alt="Slide: TEA+ supply chain overall strategy" loading="lazy"></button>
+      <button type="button" class="zoom slide" data-src="img/teaplus-17.jpg" aria-label="Enlarge slide: Inventory management and distribution"><img src="img/teaplus-17.jpg" alt="Slide: TEA+ inventory management and distribution" loading="lazy"></button>
+      <button type="button" class="zoom slide" data-src="img/teaplus-1.jpg" aria-label="Enlarge slide: Case cover"><img src="img/teaplus-1.jpg" alt="Slide: Hành Trình Kinh Doanh 2026 case cover" loading="lazy"></button>
+      <span class="slide-note">Tap a slide to enlarge</span>
+    </div>
+  </div>
+  <div class="pair solo">
+    <article class="mini" id="interchain">
+      <div class="when">2026 · Individual case</div>
+      <div class="what">InterChain 2026 – Planning Function</div>
+      <span class="rank">Top 20</span>
+      <p>Checked forecast accuracy with <b>CV, Bias, MAD, MAPE and WAPE</b>, found stockout risks under an 11-week lead time, and used <b>Safety Stock, EOQ and ROP</b> to suggest a replenishment plan.</p>
+      <div class="nums"><span>MAPE 42.5%</span><span>EOQ</span><span>ROP</span></div>
+      <div class="files"><a class="file-btn" href="https://drive.google.com/file/d/1muOnhmDoJu_8EZeyQfpzXgLznim3YEfO/view?usp=sharing" target="_blank" rel="noopener">InterChain proposal · PDF</a></div>
+    </article>
+  </div>
+  </div>
+</section>
+
+<!-- RESEARCH & EDUCATION -->
+<div class="strip left" id="research">
+  <div class="sticker" aria-hidden="true"><div><span class="hand">awards</span><div class="cv">iCOB</div><div class="yr">2025</div></div></div>
+  <div class="paper"><h2>research &amp; study</h2></div>
+</div>
+
+<section class="wrap">
+  <figure class="research-photo">
+    <button type="button" class="zoom photo-zoom" data-src="img/photo-icob.jpg" aria-label="Enlarge photo: iCOB 2025 presenters and session chairs"><img src="img/photo-icob.jpg" alt="Linh with presenters and session chairs at the iCOB 2025 international conference, UEH"></button>
+    <figcaption><b>iCOB 2025</b> · International Conference of Business Theories &amp; Practices, hosted by UEH College of Business on 17–18 November 2025. The annual conference brings together scholars, lecturers and researchers from many countries to share business research and practice.</figcaption>
+  </figure>
+  <div class="two">
+    <div class="col">
+      <div class="when">Research</div>
+      <div class="what">Second-hand fashion purchase intention</div>
+      <span class="rank">Grade A · iCOB 2025</span>
+      <p><b>Led a 5-member research team.</b> Won <b>Grade A</b> at the Faculty of International Business – Marketing (UEH) student research programme, then <b>presented the paper at iCOB 2025</b>, the annual international business conference hosted by UEH College of Business.</p>
+      <div class="what" style="margin-top:22px">Green consciousness &amp; EV service adoption</div>
+      <span class="rank">C Prize · UEH Young Researcher Award 2025</span>
+      <p><b>Led a 5-member team</b> studying how environmental awareness shapes the adoption of electric-vehicle services.</p>
+    </div>
+    
+    <div class="col">
+      <div class="when">2024 – 2028</div>
+      <div class="what">University of Economics Ho Chi Minh City</div>
+      <span class="rank">GPA 3.74 / 4.0</span>
+      <p>Bachelor's in International Business, Advanced Programme in English.</p>
+      <div class="grades">
+        <div class="grade"><span>International Business</span><span>4.0</span><div class="bar"><i></i></div></div>
+        <div class="grade"><span>Global Strategic Management</span><span>4.0</span><div class="bar"><i></i></div></div>
+        <div class="grade"><span>Business Analysis</span><span>4.0</span><div class="bar"><i></i></div></div>
+      </div>
+      <p style="margin-top:18px"><b>2026 courses:</b> Supply Chain Analytics Essentials (Rutgers University) · Supply Chain Analytics (F+SC)</p>
+    </div>
+  </div>
+
+  <div class="h-rule"><h4>Other Awards</h4><span></span></div>
+  <ul class="awards" id="awards">
+    <li class="top"><details><summary><span class="aw-name">Champion · Digital Retail, Race for Knowledge</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Startup project: <b>eZee</b>, a platform where Gen Z can discover and book creative workshops, courses and niche products made by young creators. As team leader, I took a 3-member team through 4 rounds to 1st place.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 20 · X-Leader: X-Speed (Team Leader)</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Business case on <b>AZ NOSE</b> by the Business Administration Club, FTU HCMC. As team leader, I also did the <b>internal analysis</b>: finding why engagement rose but bookings did not, including cross-team conflicts and an approval cycle that grew from 3 to 8 days.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 30 · Mentoring Series</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>"Crack the Case" challenge by YEC-NEU on <b>KFC Vietnam</b>'s expansion to 7 Tier-2 cities. I worked on the <b>supply chain strategy</b>: store-cluster forecasting, raising safety stock before promotions, reorder-point alerts, stock transfers between nearby stores and off-peak replenishment from central warehouses. Team EverUp.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 40 · SCMission</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>SCMission 2026, a logistics and supply chain case competition by the Logistics Studying Club, FTU HCMC. Team Nonchalant.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 64 · Marketing Hive</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Professional Marketing Camp in Hanoi. Our team proposed a campaign for <b>Agribank's Lộc Việt card</b> for young people. I handled the <b>competitor analysis</b> and the <b>execution phases</b> of the plan.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 30 · HACK-AVENTURE</span><span class="aw-yr">2025</span><span class="aw-more">See more</span></summary><p>Startup project for a <b>device that measures the carbon footprint of packaged food products</b>. I was responsible for the <b>business strategy</b>; teammates handled the technology.</p></details></li>
+  </ul>
+
+  <div class="h-rule" id="gallery"><h4>On Stage &amp; Certificates</h4><span></span></div>
+  <div class="gallery">
+    <figure class="shot"><button type="button" class="zoom photo-zoom" data-src="img/photo-bell.jpg" aria-label="Enlarge photo: Race for Knowledge 2026 champions"><img src="img/photo-bell.jpg" alt="Linh and her team receiving the Champion award at Race for Knowledge 2026 Grand Finale" loading="lazy"></button><figcaption><b>Champion</b> · Race for Knowledge 2026 Grand Finale, BELL UEH</figcaption></figure>
+    <figure class="shot"><button type="button" class="zoom photo-zoom" data-src="img/photo-vscc.jpg" aria-label="Enlarge photo: Vietnam Supply Chain Challenge 2026 final"><img src="img/photo-vscc.jpg" alt="Linh's team presenting at the Vietnam Supply Chain Challenge 2026 final" loading="lazy"></button><figcaption><b>Top 5 Final</b> · Vietnam Supply Chain Challenge 2026</figcaption></figure>
+  </div>
+  <div class="certs">
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-vscc.jpg" aria-label="Enlarge certificate: Top 5 · Vietnam Supply Chain Challenge 2026"><img src="img/cert-vscc.jpg" alt="Certificate: Top 5 · Vietnam Supply Chain Challenge 2026" loading="lazy"></button><figcaption><b>Top 5</b> · Vietnam Supply Chain Challenge 2026</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-icob.jpg" aria-label="Enlarge certificate: Presenter · iCOB 2025 International Conference"><img src="img/cert-icob.jpg" alt="Certificate: Presenter · iCOB 2025 International Conference" loading="lazy"></button><figcaption><b>Presenter</b> · iCOB 2025 International Conference</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-research-a.jpg" aria-label="Enlarge certificate: Grade A · Faculty student research 2025"><img src="img/cert-research-a.jpg" alt="Certificate: Grade A · Faculty student research 2025" loading="lazy"></button><figcaption><b>Grade A</b> · Faculty of International Business – Marketing research 2025</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-young-researcher.jpg" aria-label="Enlarge certificate: C Prize · UEH Young Researcher Award 2025"><img src="img/cert-young-researcher.jpg" alt="Certificate: C Prize · UEH Young Researcher Award 2025" loading="lazy"></button><figcaption><b>C Prize</b> · UEH Young Researcher Award 2025</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-xspeed.jpg" aria-label="Enlarge certificate: Top 20 · X-Speed 2026, FTU HCMC"><img src="img/cert-xspeed.jpg" alt="Certificate: Top 20 · X-Speed 2026, FTU HCMC" loading="lazy"></button><figcaption><b>Top 20</b> · X-Speed 2026, FTU HCMC</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-scmission.jpg" aria-label="Enlarge certificate: Top 40 · SCMission 2026, FTU HCMC"><img src="img/cert-scmission.jpg" alt="Certificate: Top 40 · SCMission 2026, FTU HCMC" loading="lazy"></button><figcaption><b>Top 40</b> · SCMission 2026, FTU HCMC</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-mentoring.jpg" aria-label="Enlarge certificate: Top 30 · Mentoring Series 2026, YEC-NEU"><img src="img/cert-mentoring.jpg" alt="Certificate: Top 30 · Mentoring Series 2026, YEC-NEU" loading="lazy"></button><figcaption><b>Top 30</b> · Mentoring Series 2026, YEC-NEU</figcaption></figure>
+    <figure class="cert-card"><button type="button" class="zoom" data-src="img/cert-hive.jpg" aria-label="Enlarge certificate: Achievement · Marketing Hive 2026"><img src="img/cert-hive.jpg" alt="Certificate: Achievement · Marketing Hive 2026" loading="lazy"></button><figcaption><b>Top 64</b> · Marketing Hive 2026</figcaption></figure>
+  </div>
+  <div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""></div>
+
+  <div class="bottom" id="contact">
+    <div class="contact">
+      <h4>Contact</h4>
+      <ul>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <a href="mailto:linhjoyce109@gmail.com">linhjoyce109@gmail.com</a>
+          <button class="copy" type="button" data-copy="linhjoyce109@gmail.com">Copy</button>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <span>(+84) 584 350 840</span>
+          <button class="copy" type="button" data-copy="+84584350840">Copy</button>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span>Ho Chi Minh City, Vietnam</span>
+        </li>
+      </ul>
+    </div>
+  
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Đinh Thị Phương Linh</span><span class="label">Open to logistics &amp; supply chain operations internships</span></div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var t = b.getAttribute('data-copy');
+    try {
+      navigator.clipboard.writeText(t).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      }, function () { b.textContent = 'Select & copy'; });
+    } catch (e) { b.textContent = 'Select & copy'; }
+  });
+});
+
+(function () {
+  var lb = document.getElementById('lightbox'), im = lb.querySelector('img'), last;
+  function close() { lb.hidden = true; im.src = ''; if (last) last.focus(); }
+  document.querySelectorAll('.zoom').forEach(function (z) {
+    z.addEventListener('click', function () { last = z; im.src = z.getAttribute('data-src'); im.alt = z.querySelector('img').alt; lb.hidden = false; lb.querySelector('.lb-close').focus(); });
+  });
+  lb.addEventListener('click', function (e) { if (e.target !== im) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+})();
+
+
+
+
+</script>
+</body>
+</html>
