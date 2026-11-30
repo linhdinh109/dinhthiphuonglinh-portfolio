@@ -475,6 +475,362 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 .pair.solo .mini p { max-width: 860px; }
 .feature .slides .zoom.slide.natural { aspect-ratio: auto; }
 .feature .slides .zoom.slide.natural img { height: auto; }
+
+/* ===== Light theme: cream · royal blue · pink · yellow ===== */
+:root { --bg:#fdf6ec; --blue:#213f99; --ink:#213f99; --text:#3e5597; --muted:#7486b5; --rule:rgba(33,63,153,.2); --paper:#ffffff; --pink:#ee3a8c; --yellow:#f7e64a; --sky:#a9d6ef; --note:#ee3a8c; color-scheme: light; }
+body { background: var(--bg) !important; background-image: none !important; color: var(--ink); }
+body::before { display: none; }
+b, strong { color: var(--blue); }
+.checker { opacity: .5; background: conic-gradient(rgba(238,58,140,.35) 25%, transparent 0 50%, rgba(238,58,140,.35) 0 75%, transparent 0) 0 0 / 26px 26px; }
+.big { color: var(--blue); text-shadow: 6px 6px 0 var(--yellow) !important; }
+.name h3 { color: var(--blue); text-shadow: 4px 4px 0 var(--yellow) !important; }
+.curve-tag { background: var(--yellow); color: var(--blue); border-radius: 999px; padding: 6px 18px; box-shadow: none !important; }
+.curve-tag::after { content: ""; display: inline-block; width: 9px; height: 9px; margin-left: 10px; border-radius: 50%; background: var(--pink); vertical-align: middle; }
+.strip .paper { background: var(--yellow); color: var(--blue); background-image: none; }
+.strip::before { background: var(--pink); }
+.sticker { background: var(--blue); box-shadow: 5px 5px 0 var(--pink) !important; }
+.sticker div { background: #fff; color: var(--blue); }
+.sticker .hand { color: var(--pink); }
+.photo { background-color: var(--sky) !important; }
+.photo .tag { background: var(--pink); color: #fff; box-shadow: none !important; border-radius: 999px; padding: 4px 14px; }
+.facts dt { color: var(--blue); }
+.bio, .col p, .feature-text p, .mini p, .trait p, .edu-card p, .awards details p { color: var(--text) !important; }
+.skill-list { color: var(--text); }
+.col .when::before, .feature-text .when::before, .mini .when::before, .edu-card .when::before { background: var(--pink); border-radius: 50%; }
+.col .rank, .feature-text .rank, .mini .rank, .edu-card .rank { background: var(--blue); color: #fff; box-shadow: 3px 3px 0 var(--yellow) !important; }
+.roi .from, .roi-card .from, .metric-card div:first-child b { color: var(--pink); }
+.roi .to, .roi-card .to { color: #2e9e5b; }
+.grade .bar { background: rgba(33,63,153,.1); }
+.grade .bar i { background: linear-gradient(90deg, var(--blue), var(--pink)); }
+.aw-more { color: var(--pink); }
+.awards details[open] .aw-more { color: var(--blue); }
+.ico { background: rgba(33,63,153,.08); box-shadow: none !important; }
+.copy:hover { border-color: var(--blue); color: var(--blue); }
+.tool { box-shadow: 0 3px 0 rgba(33,63,153,.22), 0 0 0 1px rgba(33,63,153,.12) !important; }
+.trait, .mini, .mini-chart, .ts, .edu-card { background: #fff !important; border: 1px solid var(--rule) !important; }
+.trait { box-shadow: 6px 6px 0 var(--yellow) !important; border-radius: 14px; }
+.mini, .mini-chart { box-shadow: 6px 6px 0 var(--sky) !important; border-radius: 14px; }
+.ts { box-shadow: 10px 10px 0 var(--sky) !important; border-radius: 18px; }
+.edu-card { border-radius: 14px; }
+.trait .n { color: var(--pink); text-shadow: 2px 2px 0 var(--yellow) !important; }
+.trait-links a { color: var(--pink); border-color: rgba(238,58,140,.4); }
+.trait-links a:hover { color: var(--blue); border-color: var(--blue); }
+.file-btn { border-color: var(--blue); color: var(--blue); border-radius: 999px; padding: 6px 14px; box-shadow: none !important; }
+a.file-btn:hover { background: var(--blue); color: #fff; }
+.file-btn::before { color: var(--pink); }
+a.file-btn:hover::before { color: var(--yellow); }
+.cta-btn { border-radius: 999px; border-color: var(--blue); color: var(--blue); box-shadow: none !important; }
+.cta-btn.primary { background: var(--yellow); border-color: var(--yellow); color: var(--blue); }
+.cta-btn.primary::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 10px; border-radius: 50%; background: var(--pink); vertical-align: middle; }
+.cta-btn:not(.primary)::after { content: " →"; color: var(--pink); }
+.cta-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+.feature .slides .zoom.slide, .cert-card .zoom { background-color: var(--sky) !important; border-radius: 8px; }
+.zoom.slide, .photo-zoom, .cert-card .zoom { box-shadow: none !important; }
+.research-photo .photo-zoom, .gallery .photo-zoom { box-shadow: 0 2px 0 #e7dccb, 0 12px 24px rgba(33,63,153,.18) !important; }
+.photo { box-shadow: none !important; }
+.ts-badge { background: var(--blue); color: #fff; box-shadow: 4px 4px 0 var(--pink) !important; }
+.ts-group h5 { color: var(--pink); }
+.pill { background: #fff; border-color: var(--rule); color: var(--blue); box-shadow: 0 2px 0 rgba(33,63,153,.14) !important; }
+.h-rule h4 { background: var(--yellow); color: var(--blue); box-shadow: 4px 4px 0 var(--pink) !important; border-radius: 4px; }
+.motto { color: var(--blue); filter: drop-shadow(0 10px 18px rgba(33,63,153,.18)); }
+.motto::before { background: #fff; }
+.motto-back { background: var(--sky); }
+.motto-tape { background: rgba(238,58,140,.75); }
+.motto blockquote { color: var(--blue); }
+.motto blockquote em { color: var(--pink); }
+.motto-mark { color: var(--pink); text-shadow: 3px 3px 0 var(--yellow) !important; }
+.motto-frame { border-color: rgba(33,63,153,.3); }
+.motto figcaption { color: var(--muted); }
+.info-card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; box-shadow: 6px 6px 0 var(--sky) !important; }
+.info-card dt { color: var(--pink); }
+.info-card dd { color: var(--blue); }
+.gpa-hl { background: var(--yellow); color: var(--blue); box-shadow: none !important; border-radius: 4px; }
+.tbl.dim { border-color: var(--sky); background: rgba(169,214,239,.2); }
+.model-kpis span { background: rgba(33,63,153,.06); }
+.b-track { background: rgba(33,63,153,.08); }
+.b-track i { background: var(--sky); } .b-track i.hi { background: var(--pink); }
+.lb-close { color: #fff; }
+footer { background: var(--blue); color: #fff; border-top: 0; border-radius: 28px 28px 0 0; padding: 26px 0 34px; }
+footer .label { color: var(--yellow); }
+.bottom { padding-bottom: 56px; }
+
+/* crumpled paper background */
+body { background: transparent !important; }
+html { background: #ffffff; }
+body::before { display: block !important; content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .75; mix-blend-mode: normal;
+  background: url("img/paper-texture.jpg") center / cover no-repeat; }
+
+/* alternating full-width section bands */
+.band { position: relative; padding: 4px 0 64px; }
+.band-top { padding-top: 40px; margin-top: -40px; }
+.band-sky { background: rgba(169,214,239,.32); }
+.band-pink { background: rgba(238,58,140,.08); }
+.band-yellow { background: rgba(247,230,74,.22); }
+.band + section .h-rule:first-child, .band + section .projects-list { }
+.band .h-rule:first-child { margin-top: 56px; }
+.strip + section.wrap, .strip + .band { position: relative; }
+.band-yellow .h-rule h4 { background: #fff; }
+.band-sky .h-rule h4 { background: var(--yellow); }
+
+/* ===== High-contrast bands ===== */
+.band-blue { background: var(--blue) !important; color: #fff; padding: 40px 0 72px; margin-bottom: 26px; }
+.band-blue.band-top { padding-top: 64px; margin-top: -42px; }
+.band-blue::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: repeating-linear-gradient(90deg, var(--pink) 0 46px, transparent 46px 92px); }
+.band-blue::after { content: ""; position: absolute; left: 0; right: 0; bottom: -24px; height: 26px; background: radial-gradient(circle at 50% 0, var(--blue) 24px, transparent 25px) 0 0 / 48px 26px repeat-x; }
+.band-pink { background: #f9b8d8 !important; padding: 40px 0 64px; }
+.band-pink .h-rule h4 { background: #fff; box-shadow: 4px 4px 0 var(--blue) !important; }
+.band-pink .h-rule span { background: rgba(33,63,153,.35); }
+.band-pink .aw-yr, .band-pink .cert-card figcaption, .band-pink .shot figcaption { color: #4a5f9e; }
+.band-pink .awards li, .band-pink .awards details { border-color: rgba(33,63,153,.25); }
+.band-pink .aw-more { color: var(--blue); }
+.band-blue .h-rule span { background: rgba(255,255,255,.35); }
+.band-blue .h-rule h4 { background: var(--yellow); color: var(--blue); box-shadow: 4px 4px 0 var(--pink) !important; }
+.band-blue b, .band-blue strong { color: #fff; }
+.band-blue .col p, .band-blue .research-photo figcaption { color: #d7e0ff !important; }
+.band-blue .research-photo figcaption b { color: var(--yellow); }
+.band-blue .col .when, .band-blue .col .what { color: #fff; }
+.band-blue .col .when::before { background: var(--yellow); }
+.band-blue .col .rank { background: var(--yellow); color: var(--blue); box-shadow: 3px 3px 0 var(--pink) !important; }
+.band-blue .col { border-color: rgba(255,255,255,.3); }
+.band-blue .grade { color: #fff; }
+.band-blue .grade .bar { background: rgba(255,255,255,.18); }
+.band-blue .grade .bar i { background: linear-gradient(90deg, var(--yellow), var(--pink)); }
+.band-blue .trait { border-color: transparent !important; box-shadow: 6px 6px 0 var(--pink) !important; }
+.band-blue .trait b, .band-blue .trait strong { color: var(--blue); }
+.band-blue .research-photo .photo-zoom { box-shadow: 8px 8px 0 var(--pink) !important; }
+.band-blue .col .nums span { color: #d7e0ff; border-color: rgba(255,255,255,.35); }
+.band-blue .file-btn { border-color: #fff; color: #fff; }
+.band-blue a.file-btn:hover { background: #fff; color: var(--blue); }
+.band-pink + section .bottom { margin-top: 48px; }
+.band-blue .trait h5 { color: var(--blue); }
+.band-blue { z-index: 1; }
+.band-blue.band-top { margin-bottom: 0; }
+.band-blue.band-top + .band-pink { padding-top: 64px; }
+.band-blue:not(.band-top) { margin-top: 56px; }
+
+/* ===== Pastel gradients ===== */
+.hero { background: linear-gradient(180deg, #bfe9ee 0%, #d9f2f1 45%, rgba(236,247,246,.6) 80%, rgba(255,255,255,0) 100%); }
+.ticker { overflow: hidden; white-space: nowrap; background: #fbf3e4; border-top: 1.5px dashed rgba(33,63,153,.45); border-bottom: 1.5px dashed rgba(33,63,153,.45); padding: 9px 0; margin-top: 6px; }
+.ticker span { display: inline-block; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .78rem; letter-spacing: .12em; color: var(--blue); padding-left: 12px; }
+.band-grid { padding: 24px 0 72px; margin-top: 48px;
+  background:
+    linear-gradient(rgba(33,63,153,.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(33,63,153,.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(180deg, rgba(255,255,255,0) 0%, #f3ecfb 35%, #fde4ef 100%); }
+.band-grid .h-rule:first-child { margin-top: 32px; }
+.band-pink { background: linear-gradient(180deg, #ffe6f1 0%, #fbc9df 100%) !important; }
+.band-aqua { padding: 8px 0 24px; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, #dff4f3 40%, #c6ebee 100%); }
+.band-aqua .bottom { padding-bottom: 40px; }
+.band-blue { background: linear-gradient(160deg, #2747ad 0%, #213f99 55%, #1b3585 100%) !important; }
+.band-blue::after { background: radial-gradient(circle at 50% 0, #1b3585 24px, transparent 25px) 0 0 / 48px 26px repeat-x; }
+.band-grid .mini, .band-grid .mini-chart { background: #fff !important; }
+
+/* hero: cooler blue, dark title with white outline + pink shadow */
+.hero { background: linear-gradient(180deg, #c3e4f6 0%, #d9eef9 45%, rgba(232,244,251,.6) 80%, rgba(255,255,255,0) 100%) !important; }
+.big { color: #232329 !important; text-shadow: 2.0px 0.0px 0 #fff, 1.8px 0.8px 0 #fff, 1.4px 1.4px 0 #fff, 0.8px 1.8px 0 #fff, 0.0px 2.0px 0 #fff, -0.8px 1.8px 0 #fff, -1.4px 1.4px 0 #fff, -1.8px 0.8px 0 #fff, -2.0px 0.0px 0 #fff, -1.8px -0.8px 0 #fff, -1.4px -1.4px 0 #fff, -0.8px -1.8px 0 #fff, -0.0px -2.0px 0 #fff, 0.8px -1.8px 0 #fff, 1.4px -1.4px 0 #fff, 1.8px -0.8px 0 #fff, 4.0px 0.0px 0 #fff, 3.7px 1.5px 0 #fff, 2.8px 2.8px 0 #fff, 1.5px 3.7px 0 #fff, 0.0px 4.0px 0 #fff, -1.5px 3.7px 0 #fff, -2.8px 2.8px 0 #fff, -3.7px 1.5px 0 #fff, -4.0px 0.0px 0 #fff, -3.7px -1.5px 0 #fff, -2.8px -2.8px 0 #fff, -1.5px -3.7px 0 #fff, -0.0px -4.0px 0 #fff, 1.5px -3.7px 0 #fff, 2.8px -2.8px 0 #fff, 3.7px -1.5px 0 #fff, 8px 8px 0 #f7a8cc, 9px 9px 0 #f7a8cc !important; }
+@media (max-width: 640px) { .big { text-shadow: 1.5px 0.0px 0 #fff, 1.3px 0.7px 0 #fff, 0.8px 1.3px 0 #fff, 0.0px 1.5px 0 #fff, -0.7px 1.3px 0 #fff, -1.3px 0.7px 0 #fff, -1.5px 0.0px 0 #fff, -1.3px -0.7px 0 #fff, -0.8px -1.3px 0 #fff, -0.0px -1.5px 0 #fff, 0.8px -1.3px 0 #fff, 1.3px -0.8px 0 #fff, 3.0px 0.0px 0 #fff, 2.6px 1.5px 0 #fff, 1.5px 2.6px 0 #fff, 0.0px 3.0px 0 #fff, -1.5px 2.6px 0 #fff, -2.6px 1.5px 0 #fff, -3.0px 0.0px 0 #fff, -2.6px -1.5px 0 #fff, -1.5px -2.6px 0 #fff, -0.0px -3.0px 0 #fff, 1.5px -2.6px 0 #fff, 2.6px -1.5px 0 #fff, 5px 5px 0 #f7a8cc !important; } }
+
+/* PORTFOLIO: white outline only; pink text bars */
+.big { text-shadow: 2.0px 0.0px 0 #fff, 1.8px 0.8px 0 #fff, 1.4px 1.4px 0 #fff, 0.8px 1.8px 0 #fff, 0.0px 2.0px 0 #fff, -0.8px 1.8px 0 #fff, -1.4px 1.4px 0 #fff, -1.8px 0.8px 0 #fff, -2.0px 0.0px 0 #fff, -1.8px -0.8px 0 #fff, -1.4px -1.4px 0 #fff, -0.8px -1.8px 0 #fff, -0.0px -2.0px 0 #fff, 0.8px -1.8px 0 #fff, 1.4px -1.4px 0 #fff, 1.8px -0.8px 0 #fff, 4.0px 0.0px 0 #fff, 3.7px 1.5px 0 #fff, 2.8px 2.8px 0 #fff, 1.5px 3.7px 0 #fff, 0.0px 4.0px 0 #fff, -1.5px 3.7px 0 #fff, -2.8px 2.8px 0 #fff, -3.7px 1.5px 0 #fff, -4.0px 0.0px 0 #fff, -3.7px -1.5px 0 #fff, -2.8px -2.8px 0 #fff, -1.5px -3.7px 0 #fff, -0.0px -4.0px 0 #fff, 1.5px -3.7px 0 #fff, 2.8px -2.8px 0 #fff, 3.7px -1.5px 0 #fff !important; }
+@media (max-width: 640px) { .big { text-shadow: 1.5px 0.0px 0 #fff, 1.3px 0.7px 0 #fff, 0.8px 1.3px 0 #fff, 0.0px 1.5px 0 #fff, -0.7px 1.3px 0 #fff, -1.3px 0.7px 0 #fff, -1.5px 0.0px 0 #fff, -1.3px -0.7px 0 #fff, -0.8px -1.3px 0 #fff, -0.0px -1.5px 0 #fff, 0.8px -1.3px 0 #fff, 1.3px -0.8px 0 #fff, 3.0px 0.0px 0 #fff, 2.6px 1.5px 0 #fff, 1.5px 2.6px 0 #fff, 0.0px 3.0px 0 #fff, -1.5px 2.6px 0 #fff, -2.6px 1.5px 0 #fff, -3.0px 0.0px 0 #fff, -2.6px -1.5px 0 #fff, -1.5px -2.6px 0 #fff, -0.0px -3.0px 0 #fff, 1.5px -2.6px 0 #fff, 2.6px -1.5px 0 #fff !important; } }
+.strip .paper { background: #f9a6d0 !important; color: var(--blue); }
+.strip::before { background: var(--blue) !important; }
+.h-rule h4, .band-blue .h-rule h4, .band-sky .h-rule h4 { background: #f9a6d0 !important; color: var(--blue) !important; box-shadow: 4px 4px 0 var(--blue) !important; }
+.band-blue .h-rule h4 { box-shadow: 4px 4px 0 #fff !important; }
+.band-pink .h-rule h4 { background: #fff !important; box-shadow: 4px 4px 0 var(--blue) !important; }
+
+/* hero pills: pink */
+.curve-tag { background: #f9a6d0 !important; color: var(--blue) !important; }
+.curve-tag::after { background: var(--blue) !important; }
+.cta-btn.primary { background: #f9a6d0 !important; border-color: #f9a6d0 !important; color: var(--blue) !important; }
+.cta-btn.primary::after { background: var(--blue) !important; }
+.cta-btn.primary:hover { background: var(--blue) !important; border-color: var(--blue) !important; color: #fff !important; }
+.cta-btn.primary:hover::after { background: #f9a6d0 !important; }
+.band-grid { background:
+    linear-gradient(rgba(33,63,153,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(33,63,153,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(180deg, #fbfaff 0%, #f3ecfb 40%, #fde4ef 100%) !important; }
+.band-grid { margin-top: 0 !important; padding-top: 56px !important; }
+.band-blue:not(.band-top) { margin-bottom: 0 !important; }
+.band-grid { background:
+    linear-gradient(rgba(33,63,153,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(33,63,153,.06) 1px, transparent 1px) 0 0 / 28px 28px !important; }
+.band-grid { background:
+    linear-gradient(rgba(33,63,153,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(33,63,153,.06) 1px, transparent 1px) 0 0 / 28px 28px,
+    rgba(255,255,255,.55) !important; }
+
+.hero-contact { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+.hero-contact a { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(255,255,255,.75); border: 1px solid rgba(33,63,153,.18); color: var(--blue); text-decoration: none; font-size: .9rem; font-weight: 500; }
+.hero-contact a:hover { background: var(--blue); color: #fff; }
+.hero-contact a:hover svg { filter: brightness(0) invert(1); }
+.hero-contact svg { width: 20px; height: 20px; flex: none; }
+
+/* ===== Project summary cards ===== */
+.pc-hint { margin: -8px 0 22px; font-size: .9rem; color: var(--muted); }
+.pcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; align-items: stretch; padding: 6px 4px 10px; }
+.pcard { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 10px; min-height: 360px; padding: 22px 20px 20px; border-radius: 22px; position: relative; box-shadow: 0 10px 22px rgba(33,63,153,.16); }
+.pcard:nth-child(1) { transform: rotate(-2.5deg); }
+.pcard:nth-child(2) { transform: rotate(1.8deg) translateY(-6px); }
+.pcard:nth-child(3) { transform: rotate(-1.4deg) translateY(4px); }
+.pcard:nth-child(4) { transform: rotate(2.4deg); }
+.pcard:focus-visible { outline: 3px solid var(--pink); outline-offset: 4px; }
+.pcard[aria-expanded="true"] { outline: 3px solid var(--blue); outline-offset: 5px; }
+.c-blue { background: var(--blue); color: #fff; }
+.c-pink { background: #f9a6d0; color: var(--blue); }
+.c-yellow { background: var(--yellow); color: var(--blue); }
+.c-sky { background: #a9d6ef; color: var(--blue); }
+.pc-num { align-self: flex-start; font-family: var(--font-label); font-size: .78rem; letter-spacing: .08em; padding: 2px 10px; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--blue); }
+.pc-title { font-family: var(--font-display); text-transform: uppercase; font-size: 1.85rem; line-height: 1; letter-spacing: .01em; }
+.pc-stat { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.05; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.9); color: var(--pink); align-self: flex-start; }
+.c-blue .pc-stat { color: var(--blue); background: var(--yellow); }
+.pc-sub { font-size: .88rem; line-height: 1.4; font-weight: 500; }
+.pc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.pc-chips span { font-size: .74rem; padding: 3px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.pc-more { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 600; border-top: 1px dashed currentColor; padding-top: 10px; }
+.pc-more .close-l, .pcard[aria-expanded="true"] .pc-more .open-l { display: none; }
+.pcard[aria-expanded="true"] .pc-more .close-l { display: inline; }
+.proj-details { margin-top: 18px; }
+.proj-group { margin-top: 26px; padding: 22px 26px 30px; border-radius: 22px; background: rgba(255,255,255,.88); border: 1px solid var(--rule); box-shadow: 8px 8px 0 #f9a6d0; }
+.proj-group[hidden] { display: none; }
+.pg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed var(--rule); margin-bottom: 26px; }
+.pg-title { font-family: var(--font-display); text-transform: uppercase; font-size: 1.5rem; color: var(--blue); }
+.pg-close { font: inherit; font-size: .85rem; cursor: pointer; border: 1px solid var(--blue); color: var(--blue); background: #fff; border-radius: 999px; padding: 4px 12px; }
+.pg-close:hover { background: var(--blue); color: #fff; }
+.proj-group > .feature:nth-child(2) { margin-top: 0; padding-top: 0; border-top: 0; }
+.proj-group .pair { margin-top: 36px; }
+@media (max-width: 1060px) { .pcards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pcards { grid-template-columns: 1fr; gap: 18px; } .pcard { min-height: 0; transform: none !important; } .proj-group { padding: 18px 16px 24px; } }
+
+.pc-img { display: block; margin: -8px -6px 4px; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 10; background: #fff; border: 3px solid rgba(255,255,255,.9); }
+.pc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pc-awards { display: grid; gap: 5px; margin-top: 4px; font-size: .8rem; line-height: 1.3; }
+.pc-awards span { display: flex; gap: 6px; align-items: baseline; padding-bottom: 4px; border-bottom: 1px dotted rgba(33,63,153,.35); }
+.pc-awards b { flex: none; min-width: 64px; font-family: var(--font-label); text-transform: uppercase; letter-spacing: .04em; color: var(--blue); }
+.pc-awards span:first-child b { color: var(--pink); }
+.pcard .pc-more { margin-top: auto; }
+.pcards { align-items: start; }
+.proj-group .awards { margin-top: 8px; }
+.proj-group .h-rule h4 { background: #f9a6d0 !important; }
+.pcards { grid-template-columns: 1fr 1.55fr 1fr 1fr; align-items: stretch; }
+.pc-awards { grid-template-columns: 1fr 1fr; column-gap: 14px; }
+.pc-awards span { flex-direction: column; gap: 0; }
+.pc-awards b { min-width: 0; }
+@media (max-width: 1060px) { .pcards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .pcards { grid-template-columns: 1fr; } }
+.pc-chips { margin-top: 4px !important; }
+
+/* hover preview */
+.pcard { overflow: hidden; }
+.pc-peek { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 9px; padding: 22px 20px; background: rgba(255,255,255,.97); color: var(--blue); border-radius: inherit; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
+.pcard:hover .pc-peek, .pcard:focus-visible .pc-peek { opacity: 1; visibility: visible; }
+.pk-t { font-family: var(--font-display); text-transform: uppercase; font-size: 1.35rem; line-height: 1.05; color: var(--blue); padding-bottom: 6px; border-bottom: 2px solid #f9a6d0; }
+.pk-li { position: relative; padding-left: 16px; font-size: .86rem; line-height: 1.4; color: #3e5597; }
+.pk-li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); }
+.pk-li b { color: var(--blue); }
+.pk-foot { margin-top: auto; align-self: flex-start; font-family: var(--font-label); font-size: .8rem; letter-spacing: .04em; padding: 3px 10px; border-radius: 999px; background: var(--yellow); color: var(--blue); }
+.pk-cta { font-family: var(--font-label); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 600; color: var(--pink); border-top: 1px dashed var(--rule); padding-top: 9px; }
+@media (hover: none) { .pc-peek { display: none; } }
+@media (prefers-reduced-motion: reduce) { .pc-peek { transition: none; } }
+.pc-peek { background: #fff !important; }
+.pcard.c-pink .pc-img { aspect-ratio: 16 / 8; }
+.pc-awards span { flex-direction: row !important; gap: 6px !important; }
+.pc-awards b { min-width: 62px !important; }
+
+/* full images + prominent See details */
+.pc-img, .pcard.c-pink .pc-img { aspect-ratio: auto !important; }
+.pc-img img { height: auto !important; object-fit: contain !important; }
+.pc-more { border-top: 0 !important; padding: 10px 16px !important; border-radius: 999px; text-align: center; font-size: .86rem !important; letter-spacing: .1em; display: flex; justify-content: center; align-items: center; gap: 8px; box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.c-blue .pc-more { background: var(--yellow); color: var(--blue); }
+.c-pink .pc-more, .c-yellow .pc-more, .c-sky .pc-more { background: var(--blue); color: #fff; }
+.pc-more::after { content: "→"; font-size: 1rem; }
+.pcard[aria-expanded="true"] .pc-more::after { content: "↑"; }
+.pc-more .open-l, .pc-more .close-l { font-weight: 700; }
+.pk-cta { border-top: 0 !important; padding: 10px 16px !important; border-radius: 999px; background: var(--pink); color: #fff !important; text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.15); }
+
+/* ===== landscape cards ===== */
+.pcards { grid-template-columns: 1fr 1fr !important; gap: 26px !important; align-items: stretch !important; }
+.pcard { display: grid !important; grid-template-columns: 44% 1fr; grid-auto-rows: min-content; column-gap: 20px; row-gap: 8px; min-height: 0 !important; padding: 20px !important; align-content: start; }
+.pcard > .pc-img { grid-column: 1; grid-row: 1 / span 9; margin: 0 !important; align-self: start; }
+.pcard > *:not(.pc-img):not(.pc-peek) { grid-column: 2; }
+.pcard .pc-more { align-self: end; margin-top: 6px !important; }
+.pcard:nth-child(1) { transform: rotate(-1.2deg); } .pcard:nth-child(2) { transform: rotate(1deg); }
+.pcard:nth-child(3) { transform: rotate(.8deg); } .pcard:nth-child(4) { transform: rotate(-1deg); }
+.pc-title { font-size: 1.6rem !important; }
+.pc-stat { font-size: 1.15rem !important; }
+.pc-awards { grid-template-columns: 1fr !important; gap: 3px !important; font-size: .78rem !important; }
+.pc-awards span { padding-bottom: 3px !important; }
+/* peek: text + images */
+.pc-peek { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px !important; }
+.pc-peek[style] {}
+.pk-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pk-imgs { display: grid; gap: 8px; align-content: center; }
+.pk-imgs.n2 { grid-template-rows: auto auto; }
+.pk-imgs.n4 { grid-template-columns: 1fr 1fr; }
+.pk-imgs img { width: 100%; height: auto; display: block; border-radius: 8px; border: 2px solid #a9d6ef; background: #fff; }
+.pk-imgs.n4 img { aspect-ratio: 16 / 10; object-fit: cover; }
+.pk-imgs.n2 img:nth-child(2) { aspect-ratio: 16 / 9; object-fit: cover; }
+.pk-li { font-size: .82rem !important; }
+@media (hover: none) { .pc-peek { display: none !important; } }
+@media (max-width: 900px) { .pcards { grid-template-columns: 1fr !important; } }
+@media (max-width: 560px) { .pcard { grid-template-columns: 1fr; } .pcard > .pc-img { grid-row: auto; } .pcard > *:not(.pc-img):not(.pc-peek) { grid-column: 1; } }
+
+.pcard { display: flex !important; flex-direction: row; gap: 20px; align-items: stretch; }
+.pcard > .pc-img { flex: 0 0 44%; align-self: flex-start; }
+.pc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.pc-body .pc-num, .pc-body .pc-stat { align-self: flex-start; }
+.pc-body .pc-more { margin-top: auto !important; }
+.pk-cta { font-size: .72rem !important; padding: 9px 12px !important; }
+@media (max-width: 560px) { .pcard { flex-direction: column; } .pcard > .pc-img { flex: none; align-self: stretch; } }
+.pc-body .pc-more { align-self: stretch; }
+
+/* 4 cards in one row */
+.pcards { grid-template-columns: 1fr 1.35fr 1fr 1fr !important; gap: 18px !important; }
+.pcard { flex-direction: column !important; gap: 12px !important; padding: 16px !important; }
+.pcard > .pc-img { flex: none !important; align-self: stretch !important; }
+.pc-body { gap: 8px !important; }
+.pc-title { font-size: 1.4rem !important; }
+.pc-stat { font-size: 1.05rem !important; }
+.pc-sub { font-size: .82rem !important; }
+.pc-chips span { font-size: .7rem !important; padding: 2px 8px !important; }
+.pc-more { font-size: .78rem !important; padding: 9px 12px !important; }
+.pc-peek { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr; padding: 16px !important; gap: 10px !important; }
+.pk-text { gap: 6px !important; }
+.pk-t { font-size: 1.1rem !important; }
+.pk-li { font-size: .76rem !important; }
+.pk-imgs { align-content: end; }
+.pk-imgs.n2 { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+.pk-imgs.n2 img { aspect-ratio: 16 / 11; object-fit: cover; }
+.pk-imgs.n1 img { max-height: 120px; object-fit: contain; }
+.pk-foot { margin-top: 2px !important; }
+@media (max-width: 1060px) { .pcards { grid-template-columns: 1fr 1fr !important; } }
+@media (max-width: 560px) { .pcards { grid-template-columns: 1fr !important; } }
+.pc-peek { grid-template-rows: auto auto !important; align-content: start; }
+.pk-imgs { align-content: start !important; }
+.pk-imgs.n2 { grid-template-columns: 1fr !important; }
+.pk-imgs.n2 img:first-child { aspect-ratio: auto; object-fit: contain; }
+.pk-imgs.n1 img { max-height: none !important; }
+.pcard.c-blue .pc-img { aspect-ratio: 4 / 3 !important; }
+.pcard.c-blue .pc-img img { height: 100% !important; object-fit: cover !important; object-position: top center !important; }
+.pc-awards.pills-aw { display: flex !important; flex-wrap: wrap; gap: 5px !important; }
+.pills-aw span { display: inline-flex !important; flex-direction: row !important; gap: 4px !important; align-items: baseline; padding: 3px 9px !important; border: 1px solid rgba(33,63,153,.45) !important; border-radius: 999px; background: rgba(255,255,255,.55); font-size: .74rem; }
+.pills-aw b { min-width: 0 !important; font-size: .68rem; }
+.pills-aw span.win { background: #fff; border-color: var(--pink) !important; }
+.pills-aw span.win b { color: var(--pink); }
+.pc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin: -6px 0 22px; }
+.pc-top .pc-hint { margin: 0; }
+.hero-contact { margin-top: 28px; }
+
+/* gentle lift / tilt on hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cta-btn, .file-btn, .hero-contact a, .pg-close, .copy, .zoom, .pcard { transition: translate .2s ease, rotate .2s ease, box-shadow .2s ease, background .2s, color .2s; }
+  .cta-btn:hover, .file-btn:hover, .hero-contact a:hover, .pg-close:hover, .copy:hover { translate: 0 -3px; box-shadow: 0 6px 14px rgba(33,63,153,.22) !important; }
+  .trait-links a, .contact a { display: inline-block; transition: translate .2s ease; }
+  .trait-links a:hover, .contact a:hover { translate: 0 -2px; }
+  .zoom:hover { translate: 0 -4px; rotate: -.8deg; box-shadow: 0 12px 22px rgba(33,63,153,.22) !important; }
+  .pcard:hover { translate: 0 -6px; rotate: 1deg; box-shadow: 0 18px 32px rgba(33,63,153,.28) !important; }
+  .pcard:nth-child(even):hover { rotate: -1deg; }
+}
 </style>
 </head>
 <body>
@@ -493,27 +849,29 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <!-- demand curve drawn across the letters -->
       <svg class="curve" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8fb0ff" stop-opacity="0"/><stop offset=".25" stop-color="#8fb0ff"/><stop offset="1" stop-color="#2f5bea"/></linearGradient>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ee3a8c" stop-opacity="0"/><stop offset=".25" stop-color="#ee3a8c"/><stop offset="1" stop-color="#ee3a8c"/></linearGradient>
         </defs>
         <polyline points="20,250 120,225 210,238 300,190 390,205 480,150 570,168 660,110 750,128 840,70 960,40"
-          fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="filter: drop-shadow(0 0 6px rgba(47,91,234,.9))"/>
-        <g fill="#0b0d14" stroke="#ffffff" stroke-width="3" vector-effect="non-scaling-stroke">
+          fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+        <g fill="#f7e64a" stroke="#ee3a8c" stroke-width="3" vector-effect="non-scaling-stroke">
           <circle cx="300" cy="190" r="7"/><circle cx="480" cy="150" r="7"/><circle cx="660" cy="110" r="7"/><circle cx="840" cy="70" r="7"/>
         </g>
       </svg></div>
-      <span class="curve-tag">2nd of 140+ teams · The Fresh Connection</span>
+      <span class="curve-tag">Open to Supply Chain &amp; Logistics Internships</span>
     </div>
 
     <div class="rule-row">
       <span class="line"></span>
       <span class="label">2024 – 2026</span>
     </div>
-    <div class="hero-cta">
-      <a class="cta-btn primary" href="https://drive.google.com/drive/folders/16XRa47tMTsc7PA9sbeIges1Oxzaj8Bje?usp=sharing" target="_blank" rel="noopener">↗ Project files · Google Drive</a>
-      <a class="cta-btn" href="#projects">See projects</a>
-    </div>
+    <ul class="hero-contact">
+      <li><a href="https://github.com/linhdinh109" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#213f99" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span>github.com/linhdinh109</span></a></li>
+      <li><a href="mailto:linhjoyce109@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="#213f99" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>linhjoyce109@gmail.com</span></a></li>
+      <li><a href="tel:+84584350840"><svg viewBox="0 0 24 24" fill="none" stroke="#213f99" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>(+84) 584 350 840</span></a></li>
+    </ul>
   </div>
 </header>
+<div class="ticker" aria-hidden="true"><span>LINH · SUPPLY CHAIN PORTFOLIO ✦ INVENTORY ✦ WAREHOUSE ✦ LOGISTICS ANALYTICS ✦ DATA → DECISIONS ✦ LINH · SUPPLY CHAIN PORTFOLIO ✦ INVENTORY ✦ WAREHOUSE ✦ LOGISTICS ANALYTICS ✦ DATA → DECISIONS ✦ LINH · SUPPLY CHAIN PORTFOLIO ✦ INVENTORY ✦ WAREHOUSE ✦ LOGISTICS ANALYTICS ✦ DATA → DECISIONS ✦ LINH · SUPPLY CHAIN PORTFOLIO ✦ INVENTORY ✦ WAREHOUSE ✦ LOGISTICS ANALYTICS ✦ DATA → DECISIONS ✦ </span></div>
 
 <!-- ABOUT -->
 <div class="strip" id="about">
@@ -565,7 +923,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="ts-sub"><span class="ts-sub-label">Excel features</span><div class="pills"><span class="pill pill-sm">XLOOKUP / INDEX-MATCH</span><span class="pill pill-sm">SUMIFS / COUNTIFS</span><span class="pill pill-sm">PivotTables</span><span class="pill pill-sm">Power Query</span><span class="pill pill-sm">Solver</span><span class="pill pill-sm">VBA</span></div></div>
         <div class="ts-sub"><span class="ts-sub-label">Power BI features</span><div class="pills"><span class="pill pill-sm">Power Query</span><span class="pill pill-sm">DAX</span><span class="pill pill-sm">Data modeling</span><span class="pill pill-sm">Dashboards</span></div></div></div>
       <div class="ts-row">
-        <div class="ts-group"><h5>Reporting &amp; Visualization</h5><div class="ts-tools"><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-ppt.png" alt=""></span><span class="tool-name">PowerPoint</span></div><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-word.png" alt=""></span><span class="tool-name">Word</span></div><div class="tool-item"><span class="tool cv" aria-hidden="true">Ca</span><span class="tool-name">Canva</span></div></div></div>
+        <div class="ts-group"><h5>Reporting &amp; Visualization</h5><div class="ts-tools"><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-ppt.png" alt=""></span><span class="tool-name">PowerPoint</span></div><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-word.png" alt=""></span><span class="tool-name">Word</span></div><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-canva.png" alt=""></span><span class="tool-name">Canva</span></div></div></div>
         <div class="ts-group"><h5>AI</h5><div class="ts-tools"><div class="tool-item"><span class="tool img" aria-hidden="true"><img src="img/icon-claude.png" alt=""></span><span class="tool-name">Claude</span></div><div class="tool-item"><span class="tool gpt" aria-hidden="true">GPT</span><span class="tool-name">ChatGPT</span></div><div class="tool-item"><span class="tool cop" aria-hidden="true">Co</span><span class="tool-name">Copilot</span></div></div></div>
       </div>
     </div>
@@ -576,6 +934,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
   </div>
 
+</section>
+<div class="band band-blue"><section class="wrap">
   <div class="h-rule"><h4>What I've practised</h4><span></span></div>
   <div class="fit">
     <div class="trait"><span class="n">01</span><h5>Warehouse &amp; inventory analysis</h5><p>Assessed <b>warehouse capacity, inventory levels and shelf-life limits</b>, and built Excel models for storage needs and replenishment.</p><div class="trait-links"><a href="#fresh-connection">Fresh Connection →</a></div></div>
@@ -586,9 +946,69 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     <div class="trait"><span class="n">06</span><h5>Cross-functional coordination</h5><p>Worked with Sales and Purchasing on <b>capacity, cost and lead-time trade-offs</b> in a supply chain simulation.</p><div class="trait-links"><a href="#fresh-connection">Fresh Connection →</a></div></div>
   </div>
 
+</section></div>
+<div class="band band-grid"><section class="wrap">
   <div class="h-rule"><h4>Projects &amp; Competitions</h4><span></span></div>
   <div class="projects-list" id="projects">
-  <div class="feature flip" id="fresh-connection">
+  <div class="pc-top"><p class="pc-hint">Tap a card to see the full project, slides and files.</p><a class="cta-btn primary" href="https://drive.google.com/drive/folders/16XRa47tMTsc7PA9sbeIges1Oxzaj8Bje?usp=sharing" target="_blank" rel="noopener">↗ Project files · Google Drive</a></div>
+  <div class="pcards">
+    <button type="button" class="pcard c-blue" data-target="g-sim" aria-expanded="false" aria-controls="g-sim">
+      <span class="pc-img"><img src="img/tfc-results.jpg" alt="The Fresh Connection results dashboard" loading="lazy" style="object-position:top"></span>
+      <span class="pc-body">
+      <span class="pc-num">01</span>
+      <span class="pc-title">Supply Chain Simulation</span>
+      <span class="pc-stat">2nd / 140+ teams</span>
+      <span class="pc-sub">The Fresh Connection · VP Supply Chain &amp; VP Operations</span>
+      <span class="pc-chips"><span>Warehouse capacity</span><span>Inventory planning</span><span>Scenario planning</span></span>
+      <span class="pc-more"><span class="open-l">See details</span><span class="close-l">Hide details</span></span>
+    
+      </span>
+      <span class="pc-peek" aria-hidden="true"><span class="pk-text"><span class="pk-t">The Fresh Connection</span><span class="pk-li">Analysed warehouse capacity, inventory levels and shelf-life limits for a simulated juice maker</span><span class="pk-li">Built Excel models for storage, replenishment and warehouse costs</span><span class="pk-li">Ran a 30+ decision scenario model with Sales and Purchasing</span><span class="pk-foot">Team ROI −7.7% → +7.98%</span><span class="pk-cta">Click to see full details</span></span><span class="pk-imgs n1"><img src="img/tfc-results.jpg" alt="" loading="lazy"></span></span>
+    </button>
+    <button type="button" class="pcard c-pink" data-target="g-case" aria-expanded="false" aria-controls="g-case">
+      <span class="pc-img"><img src="img/photo-bell.jpg" alt="Champion on stage at Race for Knowledge 2026" loading="lazy" style="object-position:center 35%"></span>
+      <span class="pc-body">
+      <span class="pc-num">02</span>
+      <span class="pc-title">Business Case Competitions</span>
+      <span class="pc-stat">Champion · Top 5</span>
+      <span class="pc-sub">Root-cause analysis · SKU profitability · Forecasting · Business model</span>
+      <span class="pc-awards pills-aw"><span class="win"><b>Champion</b> Race for Knowledge</span><span><b>Top 5</b> VSCC</span><span><b>Top 20</b> InterChain</span><span><b>Top 20</b> X-Speed</span><span><b>Top 30</b> Mentoring Series</span><span><b>Top 40</b> SCMission</span></span>
+      <span class="pc-more"><span class="open-l">See details</span><span class="close-l">Hide details</span></span>
+    
+      </span>
+      <span class="pc-peek" aria-hidden="true"><span class="pk-text"><span class="pk-t">What I did in each case</span><span class="pk-li"><b>VSCC</b> · internal analysis of 6,539 sales records and 200 SKUs</span><span class="pk-li"><b>Race for Knowledge</b> · led eZee: market analysis, BMC, 36-month financial plan</span><span class="pk-li"><b>InterChain</b> · forecast accuracy, Safety Stock, EOQ, ROP</span><span class="pk-li"><b>TEA+</b> · supply chain strategy: 13-week forecast, FEFO tracking</span><span class="pk-foot">4 detailed cases inside</span><span class="pk-cta">Click to see full details</span></span><span class="pk-imgs n4"><img src="img/vscc-4.jpg" alt="" loading="lazy"><img src="img/ezee-8.jpg" alt="" loading="lazy"><img src="img/teaplus-15.jpg" alt="" loading="lazy"><img src="img/photo-bell.jpg" alt="" loading="lazy"></span></span>
+    </button>
+    <button type="button" class="pcard c-yellow" data-target="g-pbi" aria-expanded="false" aria-controls="g-pbi">
+      <span class="pc-img"><img src="img/pbi-dashboard.jpg" alt="Power BI retail sales and returns dashboard" loading="lazy" style="object-position:left top"></span>
+      <span class="pc-body">
+      <span class="pc-num">03</span>
+      <span class="pc-title">Power BI Dashboard</span>
+      <span class="pc-stat">833K units</span>
+      <span class="pc-sub">Retail Sales &amp; Returns Dashboard · 24 stores</span>
+      <span class="pc-chips"><span>Power Query</span><span>DAX</span><span>Star schema</span><span>KPI tracking</span></span>
+      <span class="pc-more"><span class="open-l">See details</span><span class="close-l">Hide details</span></span>
+    
+      </span>
+      <span class="pc-peek" aria-hidden="true"><span class="pk-text"><span class="pk-t">Retail Sales &amp; Returns</span><span class="pk-li">Cleaned and combined sales, returns, product and store data in Power Query</span><span class="pk-li">Built a star-schema model and DAX measures</span><span class="pk-li">Tracked sales, gross margin, return rate and monthly KPIs</span><span class="pk-foot">833K units · 24 stores</span><span class="pk-cta">Click to see full details</span></span><span class="pk-imgs n1"><img src="img/pbi-dashboard.jpg" alt="" loading="lazy"></span></span>
+    </button>
+    <button type="button" class="pcard c-sky" data-target="g-xl" aria-expanded="false" aria-controls="g-xl">
+      <span class="pc-img"><img src="img/3pl-chart.jpg" alt="Late delivery rate by carrier chart" loading="lazy" style="object-position:center"></span>
+      <span class="pc-body">
+      <span class="pc-num">04</span>
+      <span class="pc-title">Excel Analytics</span>
+      <span class="pc-stat">95,999 shipments</span>
+      <span class="pc-sub">3PL Performance Analysis · 5 carriers</span>
+      <span class="pc-chips"><span>XLOOKUP</span><span>PivotTables</span><span>SLA analysis</span><span>Carrier benchmarking</span></span>
+      <span class="pc-more"><span class="open-l">See details</span><span class="close-l">Hide details</span></span>
+    
+      </span>
+      <span class="pc-peek" aria-hidden="true"><span class="pk-text"><span class="pk-t">3PL Performance Analysis</span><span class="pk-li">Checked on-time pickup, delivery and return against SLA for 95,999 shipments</span><span class="pk-li">Compared leadtime and fee by route across 5 carriers</span><span class="pk-li">Suggested moving volume to cut late deliveries from ~15% to 12.5%</span><span class="pk-foot">Excel · XLOOKUP · PivotTables</span><span class="pk-cta">Click to see full details</span></span><span class="pk-imgs n1"><img src="img/3pl-chart.jpg" alt="" loading="lazy"></span></span>
+    </button>
+  </div>
+  <div class="proj-details">
+    <div class="proj-group" id="g-sim" hidden>
+      <div class="pg-head"><span class="pg-title">Supply Chain Simulation</span><button type="button" class="pg-close" data-close>Close ×</button></div>
+<div class="feature" id="fresh-connection">
     <div class="feature-text">
       <div class="when">2026 · Simulation</div>
       <div class="what">The Fresh Connection · VSCC 2027</div>
@@ -599,33 +1019,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
     <div class="slides"><button type="button" class="zoom slide natural" data-src="img/tfc-results.jpg" aria-label="Enlarge: The Fresh Connection results dashboard"><img src="img/tfc-results.jpg" alt="The Fresh Connection results: ROI, gross margin, obsolete products and service level by round" loading="lazy"></button><span class="slide-note">Tap to enlarge · Team results in the simulation</span></div>
   </div>
-  <div class="feature" id="retail-dashboard">
-    <div class="feature-text">
-      <div class="when">2026 · Personal project</div>
-      <div class="what">Retail Sales &amp; Returns Dashboard</div>
-      <span class="rank">Power BI · DAX · Data modeling</span>
-      <p>Built an interactive <b>Power BI dashboard</b> on retail data covering <b>833K units sold across 24 stores</b>, tracking sales, gross margin, return rates and monthly KPI trends.</p>
-      <p>Cleaned and combined <b>sales, returns, product and store data in Power Query</b>, built a <b>star-schema model</b> and wrote <b>DAX measures</b> for KPI tracking.</p>
-      <div class="nums"><span>833K units</span><span>24 stores</span><span>Star schema</span><span>DAX</span></div>
     </div>
-    <div class="slides"><button type="button" class="zoom slide wide" data-src="img/pbi-dashboard.jpg" aria-label="Enlarge: Retail Sale &amp; Return Overview dashboard"><img src="img/pbi-dashboard.jpg" alt="Power BI dashboard: Retail Sale &amp; Return Overview with KPI cards, monthly revenue, revenue by country, stores by type and monthly KPI table" loading="lazy"></button><span class="slide-note">Tap to enlarge · Power BI report page</span></div>
-  </div>
-  <div class="feature flip" id="three-pl">
-    <div class="feature-text">
-      <div class="when">2026 · Personal project</div>
-      <div class="what">3PL Performance Analysis</div>
-      <span class="rank">Excel · SLA analysis</span>
-      <p>Compared <b>95,999 shipment records across 5 logistics providers</b> on pickup and delivery on-time rates, lead time and shipping fee, using <b>XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS and PivotTables</b>.</p><p>Proposed <b>carrier reallocation strategies</b> to reduce late deliveries while balancing delivery performance, shipping costs and carrier capacity.</p>
-      <div class="nums"><span>95,999 shipments</span><span>5 carriers</span><span>SLA</span><span>PivotTables</span></div>
-      <div class="files"><a class="file-btn" href="https://docs.google.com/spreadsheets/d/1Aggq7PLt1qrFai8iWzY0j2eAfREtc1RR/edit?usp=sharing&amp;ouid=117034287173375439422&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">3PL workbook · Google Sheets</a></div>
-    </div>
-    <figure class="mini-chart" aria-label="Late delivery rate by carrier">
-      <figcaption>Late delivery rate by carrier <span>From my workbook · 95,999 shipments</span></figcaption>
-      <div class="bars"><div class="bar-row"><span class="b-lab">Carrier A</span><span class="b-track"><i style="width:48.8%"></i></span><span class="b-val">12.2%</span></div><div class="bar-row"><span class="b-lab">Carrier B</span><span class="b-track"><i style="width:39.2%"></i></span><span class="b-val">9.8%</span></div><div class="bar-row"><span class="b-lab">Carrier C</span><span class="b-track"><i style="width:80.4%" class=hi></i></span><span class="b-val">20.1%</span></div><div class="bar-row"><span class="b-lab">Carrier D</span><span class="b-track"><i style="width:94.4%" class=hi></i></span><span class="b-val">23.6%</span></div><div class="bar-row"><span class="b-lab">Carrier E</span><span class="b-track"><i style="width:87.6%" class=hi></i></span><span class="b-val">21.9%</span></div></div>
-      <div class="b-avg">All carriers: <b>15.2%</b> late</div>
-    </figure>
-  </div>
-  <div class="feature" id="vscc">
+    <div class="proj-group" id="g-case" hidden>
+      <div class="pg-head"><span class="pg-title">Business Case Competitions</span><button type="button" class="pg-close" data-close>Close ×</button></div>
+<div class="feature" id="vscc">
     <div class="feature-text">
       <div class="when">2026 · Team case</div>
       <div class="what">Vietnam Supply Chain Challenge 2026</div>
@@ -636,7 +1033,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
     <div class="slides"><button type="button" class="zoom slide" data-src="img/vscc-4.jpg" aria-label="Enlarge slide: Company analysis: volume, margin and unit cost"><img src="img/vscc-4.jpg" alt="Slide: Company analysis: volume, margin and unit cost" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/vscc-5.jpg" aria-label="Enlarge slide: SKU structure analysis"><img src="img/vscc-5.jpg" alt="Slide: SKU structure analysis" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/vscc-11.jpg" aria-label="Enlarge slide: Lifecycle segmentation and demand sensing"><img src="img/vscc-11.jpg" alt="Slide: Lifecycle segmentation and demand sensing" loading="lazy"></button><span class="slide-note">Tap a slide to enlarge</span></div>
   </div>
-  <div class="feature flip" id="ezee">
+<div class="feature flip" id="ezee">
     <div class="feature-text">
       <div class="when">2026 · Team leader</div>
       <div class="what">eZee · Race for Knowledge 2026</div>
@@ -648,7 +1045,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
     <div class="slides"><button type="button" class="zoom slide" data-src="img/ezee-8.jpg" aria-label="Enlarge slide: eZee solution overview"><img src="img/ezee-8.jpg" alt="Slide: eZee solution overview" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/ezee-10.jpg" aria-label="Enlarge slide: business model canvas"><img src="img/ezee-10.jpg" alt="Slide: eZee business model canvas" loading="lazy"></button><button type="button" class="zoom slide" data-src="img/ezee-15.jpg" aria-label="Enlarge slide: financial feasibility"><img src="img/ezee-15.jpg" alt="Slide: eZee financial feasibility and payback" loading="lazy"></button><span class="slide-note">Tap a slide to enlarge</span></div>
   </div>
-  <div class="feature" id="tea-plus">
+<div class="feature" id="tea-plus">
     <div class="feature-text">
       <div class="when">2026 · Supply chain strategy</div>
       <div class="what">Hành Trình Kinh Doanh 2026 – TEA+ Case Challenge</div>
@@ -665,7 +1062,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <span class="slide-note">Tap a slide to enlarge</span>
     </div>
   </div>
-  <div class="pair solo">
+<div class="pair solo">
     <article class="mini" id="interchain">
       <div class="when">2026 · Individual case</div>
       <div class="what">InterChain 2026 – Planning Function</div>
@@ -675,8 +1072,52 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <div class="files"><a class="file-btn" href="https://drive.google.com/file/d/1muOnhmDoJu_8EZeyQfpzXgLznim3YEfO/view?usp=sharing" target="_blank" rel="noopener">InterChain proposal · PDF</a></div>
     </article>
   </div>
+      <div class="h-rule"><h4>More competitions</h4><span></span></div>
+  <ul class="awards" id="awards">
+    <li class="top"><details><summary><span class="aw-name">Champion · Digital Retail, Race for Knowledge</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Startup project: <b>eZee</b>, a platform where Gen Z can discover and book creative workshops, courses and niche products made by young creators. As team leader, I took a 3-member team through 4 rounds to 1st place.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 20 · X-Leader: X-Speed (Team Leader)</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Business case on <b>AZ NOSE</b> by the Business Administration Club, FTU HCMC. As team leader, I also did the <b>internal analysis</b>: finding why engagement rose but bookings did not, including cross-team conflicts and an approval cycle that grew from 3 to 8 days.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 30 · Mentoring Series</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>"Crack the Case" challenge by YEC-NEU on <b>KFC Vietnam</b>'s expansion to 7 Tier-2 cities. I worked on the <b>supply chain strategy</b>: store-cluster forecasting, raising safety stock before promotions, reorder-point alerts, stock transfers between nearby stores and off-peak replenishment from central warehouses. Team EverUp.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 40 · SCMission</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>SCMission 2026, a logistics and supply chain case competition by the Logistics Studying Club, FTU HCMC. Team Nonchalant.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 64 · Marketing Hive</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Professional Marketing Camp in Hanoi. Our team proposed a campaign for <b>Agribank's Lộc Việt card</b> for young people. I handled the <b>competitor analysis</b> and the <b>execution phases</b> of the plan.</p></details></li>
+    <li><details><summary><span class="aw-name">Top 30 · HACK-AVENTURE</span><span class="aw-yr">2025</span><span class="aw-more">See more</span></summary><p>Startup project for a <b>device that measures the carbon footprint of packaged food products</b>. I was responsible for the <b>business strategy</b>; teammates handled the technology.</p></details></li>
+  </ul>
+    </div>
+    <div class="proj-group" id="g-pbi" hidden>
+      <div class="pg-head"><span class="pg-title">Power BI Dashboard</span><button type="button" class="pg-close" data-close>Close ×</button></div>
+<div class="feature" id="retail-dashboard">
+    <div class="feature-text">
+      <div class="when">2026 · Personal project</div>
+      <div class="what">Retail Sales &amp; Returns Dashboard</div>
+      <span class="rank">Power BI · DAX · Data modeling</span>
+      <p>Built an interactive <b>Power BI dashboard</b> on retail data covering <b>833K units sold across 24 stores</b>, tracking sales, gross margin, return rates and monthly KPI trends.</p>
+      <p>Cleaned and combined <b>sales, returns, product and store data in Power Query</b>, built a <b>star-schema model</b> and wrote <b>DAX measures</b> for KPI tracking.</p>
+      <div class="nums"><span>833K units</span><span>24 stores</span><span>Star schema</span><span>DAX</span></div>
+      <div class="files"><a class="file-btn" href="https://github.com/linhdinh109/retail-sales-returns-powerbi" target="_blank" rel="noopener">Project on GitHub</a></div>
+    </div>
+    <div class="slides"><button type="button" class="zoom slide wide" data-src="img/pbi-dashboard.jpg" aria-label="Enlarge: Retail Sale &amp; Return Overview dashboard"><img src="img/pbi-dashboard.jpg" alt="Power BI dashboard: Retail Sale &amp; Return Overview with KPI cards, monthly revenue, revenue by country, stores by type and monthly KPI table" loading="lazy"></button><span class="slide-note">Tap to enlarge · Power BI report page</span></div>
   </div>
-</section>
+    </div>
+    <div class="proj-group" id="g-xl" hidden>
+      <div class="pg-head"><span class="pg-title">Excel Analytics</span><button type="button" class="pg-close" data-close>Close ×</button></div>
+<div class="feature" id="three-pl">
+    <div class="feature-text">
+      <div class="when">2026 · Personal project</div>
+      <div class="what">3PL Performance Analysis</div>
+      <span class="rank">Excel · SLA analysis</span>
+      <p>Compared <b>95,999 shipment records across 5 logistics providers</b> on pickup and delivery on-time rates, lead time and shipping fee, using <b>XLOOKUP, INDEX-MATCH, SUMIFS, COUNTIFS and PivotTables</b>.</p><p>Proposed <b>carrier reallocation strategies</b> to reduce late deliveries while balancing delivery performance, shipping costs and carrier capacity.</p>
+      <div class="nums"><span>95,999 shipments</span><span>5 carriers</span><span>SLA</span><span>PivotTables</span></div>
+      <div class="files"><a class="file-btn" href="https://docs.google.com/spreadsheets/d/1Aggq7PLt1qrFai8iWzY0j2eAfREtc1RR/edit?usp=sharing&amp;ouid=117034287173375439422&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">3PL workbook · Google Sheets</a><a class="file-btn" href="https://github.com/linhdinh109/phuonglinh-3pl-performance-analysis" target="_blank" rel="noopener">Project on GitHub</a></div>
+    </div>
+    <figure class="mini-chart" aria-label="Late delivery rate by carrier">
+      <figcaption>Late delivery rate by carrier <span>From my workbook · 95,999 shipments</span></figcaption>
+      <div class="bars"><div class="bar-row"><span class="b-lab">Carrier A</span><span class="b-track"><i style="width:48.8%"></i></span><span class="b-val">12.2%</span></div><div class="bar-row"><span class="b-lab">Carrier B</span><span class="b-track"><i style="width:39.2%"></i></span><span class="b-val">9.8%</span></div><div class="bar-row"><span class="b-lab">Carrier C</span><span class="b-track"><i style="width:80.4%" class=hi></i></span><span class="b-val">20.1%</span></div><div class="bar-row"><span class="b-lab">Carrier D</span><span class="b-track"><i style="width:94.4%" class=hi></i></span><span class="b-val">23.6%</span></div><div class="bar-row"><span class="b-lab">Carrier E</span><span class="b-track"><i style="width:87.6%" class=hi></i></span><span class="b-val">21.9%</span></div></div>
+      <div class="b-avg">All carriers: <b>15.2%</b> late</div>
+    </figure>
+  </div>
+    </div>
+  </div>
+  </div>
+</section></div>
 
 <!-- RESEARCH & EDUCATION -->
 <div class="strip left" id="research">
@@ -685,6 +1126,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 </div>
 
 <section class="wrap">
+</section>
+<div class="band band-blue band-top"><section class="wrap">
   <figure class="research-photo">
     <button type="button" class="zoom photo-zoom" data-src="img/photo-icob.jpg" aria-label="Enlarge photo: iCOB 2025 presenters and session chairs"><img src="img/photo-icob.jpg" alt="Linh with presenters and session chairs at the iCOB 2025 international conference, UEH"></button>
     <figcaption><b>iCOB 2025</b> · International Conference of Business Theories &amp; Practices, hosted by UEH College of Business on 17–18 November 2025. The annual conference brings together scholars, lecturers and researchers from many countries to share business research and practice.</figcaption>
@@ -714,15 +1157,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
     </div>
   </div>
 
-  <div class="h-rule"><h4>Other Awards</h4><span></span></div>
-  <ul class="awards" id="awards">
-    <li class="top"><details><summary><span class="aw-name">Champion · Digital Retail, Race for Knowledge</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Startup project: <b>eZee</b>, a platform where Gen Z can discover and book creative workshops, courses and niche products made by young creators. As team leader, I took a 3-member team through 4 rounds to 1st place.</p></details></li>
-    <li><details><summary><span class="aw-name">Top 20 · X-Leader: X-Speed (Team Leader)</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Business case on <b>AZ NOSE</b> by the Business Administration Club, FTU HCMC. As team leader, I also did the <b>internal analysis</b>: finding why engagement rose but bookings did not, including cross-team conflicts and an approval cycle that grew from 3 to 8 days.</p></details></li>
-    <li><details><summary><span class="aw-name">Top 30 · Mentoring Series</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>"Crack the Case" challenge by YEC-NEU on <b>KFC Vietnam</b>'s expansion to 7 Tier-2 cities. I worked on the <b>supply chain strategy</b>: store-cluster forecasting, raising safety stock before promotions, reorder-point alerts, stock transfers between nearby stores and off-peak replenishment from central warehouses. Team EverUp.</p></details></li>
-    <li><details><summary><span class="aw-name">Top 40 · SCMission</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>SCMission 2026, a logistics and supply chain case competition by the Logistics Studying Club, FTU HCMC. Team Nonchalant.</p></details></li>
-    <li><details><summary><span class="aw-name">Top 64 · Marketing Hive</span><span class="aw-yr">2026</span><span class="aw-more">See more</span></summary><p>Professional Marketing Camp in Hanoi. Our team proposed a campaign for <b>Agribank's Lộc Việt card</b> for young people. I handled the <b>competitor analysis</b> and the <b>execution phases</b> of the plan.</p></details></li>
-    <li><details><summary><span class="aw-name">Top 30 · HACK-AVENTURE</span><span class="aw-yr">2025</span><span class="aw-more">See more</span></summary><p>Startup project for a <b>device that measures the carbon footprint of packaged food products</b>. I was responsible for the <b>business strategy</b>; teammates handled the technology.</p></details></li>
-  </ul>
+</section></div>
+<div class="band band-pink"><section class="wrap">
+
 
   <div class="h-rule" id="gallery"><h4>On Stage &amp; Certificates</h4><span></span></div>
   <div class="gallery">
@@ -741,29 +1178,35 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </div>
   <div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""></div>
 
+</section></div>
+<div class="band band-aqua"><section class="wrap">
   <div class="bottom" id="contact">
     <div class="contact">
       <h4>Contact</h4>
       <ul>
         <li>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="#213f99" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+          <a href="https://github.com/linhdinh109" target="_blank" rel="noopener">github.com/linhdinh109</a>
+        </li>
+        <li>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#213f99" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
           <a href="mailto:linhjoyce109@gmail.com">linhjoyce109@gmail.com</a>
           <button class="copy" type="button" data-copy="linhjoyce109@gmail.com">Copy</button>
         </li>
         <li>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#213f99" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
           <span>(+84) 584 350 840</span>
           <button class="copy" type="button" data-copy="+84584350840">Copy</button>
         </li>
         <li>
-          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#213f99" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span>Ho Chi Minh City, Vietnam</span>
         </li>
       </ul>
     </div>
   
   </div>
-</section>
+</section></div>
 
 <footer>
   <div class="wrap"><span>© 2026 Đinh Thị Phương Linh</span><span class="label">Open to logistics &amp; supply chain operations internships</span></div>
@@ -795,6 +1238,40 @@ document.querySelectorAll('.copy').forEach(function (b) {
 
 
 
+
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.pcard'));
+  var groups = [].slice.call(document.querySelectorAll('.proj-group'));
+  function show(id, scroll) {
+    groups.forEach(function (g) { g.hidden = g.id !== id; });
+    cards.forEach(function (c) { c.setAttribute('aria-expanded', c.getAttribute('data-target') === id ? 'true' : 'false'); });
+    if (id && scroll) { var g = document.getElementById(id); if (g) g.scrollIntoView({ block: 'start' }); }
+  }
+  cards.forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (c.getAttribute('aria-expanded') === 'true') { show(null); } else { show(c.getAttribute('data-target'), true); }
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var g = b.closest('.proj-group'); show(null);
+      var c = document.querySelector('.pcard[data-target="' + g.id + '"]');
+      if (c) { c.scrollIntoView({ block: 'center' }); c.focus(); }
+    });
+  });
+  function openFor(hash) {
+    if (!hash || hash.length < 2) return false;
+    var el = document.getElementById(hash.slice(1)); if (!el) return false;
+    var g = el.closest('.proj-group'); if (!g) return false;
+    show(g.id); el.scrollIntoView({ block: 'start' }); return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    if (openFor(a.getAttribute('href'))) { e.preventDefault(); try { history.replaceState(null, '', a.getAttribute('href')); } catch (err) {} }
+  });
+  window.addEventListener('hashchange', function () { openFor(location.hash); });
+  if (location.hash) openFor(location.hash);
+})();
 </script>
 </body>
 </html>
